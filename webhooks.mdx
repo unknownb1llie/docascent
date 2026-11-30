@@ -1,0 +1,38 @@
+---
+title: "Webhooks"
+description: "Receba confirmações de cobranças e saques em uma URL do seu servidor."
+---
+
+Em **Perfil → Integrações → Webhooks**, cadastre uma URL HTTPS pública, escolha os eventos e guarde o segredo do endpoint. Envie o teste pelo painel para conferir a chegada de um evento `ping`.
+
+| Evento | Ação esperada |
+| --- | --- |
+| `charge.paid` | Confira a cobrança e libere o pedido uma vez. |
+| `charge.expired` | Encerre a espera pelo pagamento daquela cobrança. |
+| `payout.completed` | Marque a retirada como concluída. |
+| `payout.failed` | Registre a falha e consulte o saque antes de solicitar outro. |
+
+## Conferir a assinatura
+
+Leia o corpo bruto antes de interpretar o JSON. O cabeçalho `Ascent-Signature` traz o timestamp em segundos e a assinatura hexadecimal. O exemplo usa uma tolerância de cinco minutos.
+
+```javascript
+import { createHmac, timingSafeEqual } from "node:crypto";
+
+export function verificarEvento(corpoBruto, assinatura, segredo) {
+  const partes = /^t=(\d+),v1=([0-9a-f]{64})$/.exec(assinatura ?? "");
+  if (!partes || Math.abs(Date.now() / 1000 - Number(partes[1])) > 300) return false;
+
+  const esperado = createHmac("sha256", segredo)
+    .update(partes[1] + ".")
+    .update(corpoBruto)
+    .digest();
+  return timingSafeEqual(esperado, Buffer.from(partes[2], "hex"));
+}
+```
+
+## Processar uma única vez
+
+Depois de validar, leia `id`, `type`, `created_at` e `data.object`. O `id` identifica o evento. O ID em `data.object` identifica o recurso. Grave o evento com uma restrição de unicidade e enfileire o processamento na mesma transação. Responda com HTTP 2xx após a gravação, inclusive se o evento já estiver registrado.
+
+A ASCENT aguarda até oito segundos por tentativa. Após uma falha, os intervalos previstos são 1 minuto, 5 minutos, 30 minutos, 2 horas e 12 horas. Consulte **Entregas** no painel para investigar uma tentativa.

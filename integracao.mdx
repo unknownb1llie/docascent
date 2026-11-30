@@ -1,0 +1,26 @@
+---
+title: "Autenticação e tentativas"
+description: "Configure a chave de acesso e repita requisições com segurança."
+---
+
+## Autenticar o servidor
+
+Cada chave pertence a uma conta. Guarde o valor completo ao criá-la em **Perfil → Integrações** e envie o cabeçalho `Authorization: Bearer <chave>` em todas as operações. Mantenha a credencial no backend. Para substituir uma chave, configure a nova no servidor, confira o acesso com `GET /balance` e revogue a anterior.
+
+## Quando a resposta se perde
+
+Antes de criar uma cobrança ou um saque, grave uma `Idempotency-Key` junto ao pedido. O cabeçalho aceita de 1 a 100 caracteres ASCII visíveis, sem espaços. Ao repetir a operação, envie o mesmo corpo e a mesma chave. Uma repetição reconhecida retorna HTTP 200 e `Idempotent-Replayed: true`. O campo `external_id` serve para conciliação.
+
+## Interpretar erros
+
+Use `error.code` na lógica da integração. O texto em `error.message` explica a ocorrência para quem opera a loja.
+
+| HTTP | Código | O que fazer |
+| --- | --- | --- |
+| 400 | `invalid_request` | Confira o valor em centavos, os campos e a tarifa aplicável. |
+| 401 | `unauthorized` | Confira o Bearer e se a chave continua ativa. |
+| 403 | `forbidden` | Verifique a permissão da chave e a situação da conta. |
+| 404 | `not_found` | Confira o ID e a conta usada na consulta. |
+| 409 | `idempotency_conflict` | Recupere os dados da tentativa original. |
+| 409 | `insufficient_balance` | Confira se o disponível cobre o saque e a tarifa. |
+| 502 / 503 / 500 | `provider_error`, `service_unavailable`, `internal_error` | Consulte a operação se já tiver o ID. Em uma nova tentativa do mesmo pedido, preserve a chave de idempotência. |

@@ -1,0 +1,751 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "ASCENT Pay",
+    "version": "1.0.0",
+    "description": "API pública de cobranças Pix, saques e saldo."
+  },
+  "servers": [
+    {
+      "url": "https://onlyascent.pro/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/charges": {
+      "post": {
+        "summary": "Criar cobrança",
+        "operationId": "criar-cobranca",
+        "description": "Crie um Pix com valor superior à tarifa da conta.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Reutilize a chave ao repetir a mesma operação.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação existente ou finalizada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Cobranca"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Cobrança criada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Cobranca"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha na requisição. Consulte error.code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarCobranca"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Listar cobranças",
+        "operationId": "listar-cobrancas",
+        "description": "Consulte da mais recente à mais antiga. created_before aplica um limite exclusivo à data de criação. A lista contém resumos.",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "external_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "paid",
+                "expired"
+              ]
+            }
+          },
+          {
+            "name": "created_before",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListaCobrancas"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha na requisição. Consulte error.code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/charges/{id}": {
+      "get": {
+        "summary": "Consultar cobrança",
+        "operationId": "consultar-cobranca",
+        "description": "Recupere status, valores e dados de pagamento de uma cobrança.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Cobranca"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha na requisição. Consulte error.code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/balance": {
+      "get": {
+        "summary": "Consultar saldo",
+        "operationId": "saldo",
+        "description": "Leia os valores disponíveis e reservados da conta em centavos de real.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Saldo"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha na requisição. Consulte error.code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/payouts": {
+      "post": {
+        "summary": "Criar saque",
+        "operationId": "criar-saque",
+        "description": "Requer permissão de saque. A reserva inclui o valor enviado e a tarifa da conta.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Reutilize a chave ao repetir a mesma operação.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação existente ou finalizada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Saque"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Saque em processamento.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Saque"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha na requisição. Consulte error.code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarSaque"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Listar saques",
+        "operationId": "listar-saques",
+        "description": "Retorna os saques mais recentes da conta. O parâmetro limit controla o tamanho da lista.",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListaSaques"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha na requisição. Consulte error.code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/payouts/{id}": {
+      "get": {
+        "summary": "Consultar saque",
+        "operationId": "consultar-saque",
+        "description": "Acompanhe a retirada pelo identificador retornado na criação.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Saque"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha na requisição. Consulte error.code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Chave asc_live_ criada no painel ASCENT."
+      }
+    },
+    "schemas": {
+      "CriarCobranca": {
+        "type": "object",
+        "properties": {
+          "amount_cents": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "example": 2990
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 140,
+            "default": "Cobrança Pix"
+          },
+          "external_id": {
+            "type": "string",
+            "maxLength": 100,
+            "example": "pedido-1042"
+          }
+        },
+        "required": [
+          "amount_cents"
+        ]
+      },
+      "CriarSaque": {
+        "type": "object",
+        "properties": {
+          "amount_cents": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "example": 2990
+          },
+          "pix_key_type": {
+            "type": "string",
+            "enum": [
+              "cpf",
+              "cnpj",
+              "email",
+              "phone",
+              "evp"
+            ]
+          },
+          "pix_key": {
+            "type": "string",
+            "example": "financeiro@example.com"
+          },
+          "external_id": {
+            "type": "string",
+            "maxLength": 100,
+            "example": "pedido-1042"
+          }
+        },
+        "required": [
+          "amount_cents",
+          "pix_key_type",
+          "pix_key"
+        ]
+      },
+      "ResumoCobranca": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "amount_cents": {
+            "type": "integer"
+          },
+          "fee_cents": {
+            "type": "integer"
+          },
+          "external_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "object": {
+            "type": "string",
+            "enum": [
+              "charge"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "paid",
+              "expired"
+            ]
+          },
+          "method": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "net_cents": {
+            "type": "integer"
+          },
+          "paid_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "amount_cents",
+          "fee_cents",
+          "external_id",
+          "created_at",
+          "object",
+          "status",
+          "method",
+          "description",
+          "net_cents",
+          "paid_at"
+        ]
+      },
+      "Cobranca": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "amount_cents": {
+            "type": "integer"
+          },
+          "fee_cents": {
+            "type": "integer"
+          },
+          "external_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "object": {
+            "type": "string",
+            "enum": [
+              "charge"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "paid",
+              "expired"
+            ]
+          },
+          "method": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "net_cents": {
+            "type": "integer"
+          },
+          "paid_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "checkout_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "pix": {
+            "type": "object",
+            "properties": {
+              "copy_paste": {
+                "type": "string"
+              },
+              "qr_code": {
+                "type": "string",
+                "description": "Imagem PNG em data URL."
+              }
+            },
+            "required": [
+              "copy_paste",
+              "qr_code"
+            ],
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "amount_cents",
+          "fee_cents",
+          "external_id",
+          "created_at",
+          "object",
+          "status",
+          "method",
+          "description",
+          "net_cents",
+          "paid_at",
+          "checkout_url",
+          "pix"
+        ]
+      },
+      "Saque": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "amount_cents": {
+            "type": "integer"
+          },
+          "fee_cents": {
+            "type": "integer"
+          },
+          "external_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "object": {
+            "type": "string",
+            "enum": [
+              "payout"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "processing",
+              "completed",
+              "failed"
+            ]
+          },
+          "pix_key": {
+            "type": "string",
+            "description": "Chave de destino mascarada.",
+            "nullable": true
+          },
+          "pix_key_type": {
+            "type": "string",
+            "enum": [
+              "cpf",
+              "cnpj",
+              "email",
+              "phone",
+              "evp"
+            ],
+            "nullable": true
+          },
+          "total_cents": {
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "amount_cents",
+          "fee_cents",
+          "external_id",
+          "created_at",
+          "object",
+          "status",
+          "pix_key",
+          "pix_key_type",
+          "total_cents"
+        ]
+      },
+      "Saldo": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "type": "string",
+            "enum": [
+              "balance"
+            ]
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "BRL"
+            ]
+          },
+          "available_cents": {
+            "type": "integer"
+          },
+          "reserved_cents": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "object",
+          "currency",
+          "available_cents",
+          "reserved_cents"
+        ]
+      },
+      "Erro": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "ListaCobrancas": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "type": "string",
+            "enum": [
+              "list"
+            ]
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResumoCobranca"
+            }
+          },
+          "has_more": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "object",
+          "data",
+          "has_more"
+        ]
+      },
+      "ListaSaques": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "type": "string",
+            "enum": [
+              "list"
+            ]
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Saque"
+            }
+          },
+          "has_more": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "object",
+          "data",
+          "has_more"
+        ]
+      }
+    }
+  }
+}
