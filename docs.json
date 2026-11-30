@@ -14,6 +14,25 @@
     "href": "https://onlyascent.pro"
   },
   "navigation": {
+    "global": {
+      "anchors": [
+        {
+          "anchor": "Dashboard",
+          "icon": "gauge-high",
+          "href": "https://onlyascent.pro/dashboard"
+        },
+        {
+          "anchor": "Suporte no Discord",
+          "icon": "discord",
+          "href": "https://discord.gg/EE5vy8XnS"
+        },
+        {
+          "anchor": "llms.txt",
+          "icon": "robot",
+          "href": "https://docs.onlyascent.pro/llms.txt"
+        }
+      ]
+    },
     "tabs": [
       {
         "tab": "Documentação",
@@ -29,8 +48,25 @@
             "group": "Integração",
             "pages": [
               "integracao",
-              "webhooks",
-              "carteira"
+              "webhooks"
+            ]
+          },
+          {
+            "group": "Dinheiro na conta",
+            "pages": [
+              "carteira",
+              "guias/subcontas",
+              "guias/saques",
+              "guias/reembolsos",
+              "guias/disputas"
+            ]
+          },
+          {
+            "group": "Referência rápida",
+            "pages": [
+              "guias/erros",
+              "guias/limites",
+              "guias/producao"
             ]
           }
         ]

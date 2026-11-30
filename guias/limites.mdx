@@ -1,0 +1,9 @@
+---
+icon: "gauge-high"
+title: "Limites de requisição"
+description: "Controle o volume de chamadas à API."
+---
+
+Evite consultar a mesma cobrança continuamente. Use [webhooks](/webhooks) para acompanhar mudanças e reserve as consultas para conciliação ou recuperação de eventos.
+
+Se receber HTTP `429`, aguarde o intervalo indicado em `Retry-After`, caso o cabeçalho esteja presente. Se ele não vier, repita com espera progressiva. Ao repetir a criação de uma cobrança ou saque, preserve a [chave de idempotência](/integracao#quando-a-resposta-se-perde).

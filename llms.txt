@@ -1,0 +1,40 @@
+# ASCENT Pay
+
+> ASCENT Pay Pix API documentation in Brazilian Portuguese. Version 1 covers charges, balance and payouts. Use HTTPS, keep the Bearer key on the server and send amounts in cents.
+
+## Comece por aqui
+
+- [Documentação ASCENT](https://docs.onlyascent.pro/index.md): Integre cobranças Pix, consulte sua carteira e acompanhe cada pagamento até a confirmação.
+- [Sua primeira cobrança](https://docs.onlyascent.pro/quickstart.md): Crie um Pix no servidor da sua loja e acompanhe o pagamento pelo ID.
+
+## Integração
+
+- [Autenticação e tentativas](https://docs.onlyascent.pro/integracao.md): Configure a chave de acesso e repita requisições com segurança.
+- [Webhooks](https://docs.onlyascent.pro/webhooks.md): Receba confirmações de cobranças e saques em uma URL do seu servidor.
+
+## Dinheiro na conta
+
+- [Carteira](https://docs.onlyascent.pro/carteira.md): Acompanhe o valor disponível e o custo total de cada saída.
+- [Subcontas](https://docs.onlyascent.pro/guias/subcontas.md): Saiba onde consultar subcontas e como funciona o acesso pela API.
+- [Saques](https://docs.onlyascent.pro/guias/saques.md): Solicite e acompanhe retiradas por Pix.
+- [Reembolsos](https://docs.onlyascent.pro/guias/reembolsos.md): Separe as informações da cobrança para solicitar ajuda com uma devolução.
+- [Disputas](https://docs.onlyascent.pro/guias/disputas.md): Acompanhe contestações e valores em disputa no painel.
+
+## Referência rápida
+
+- [Erros](https://docs.onlyascent.pro/guias/erros.md): Identifique o problema pelo código retornado pela API.
+- [Limites de requisição](https://docs.onlyascent.pro/guias/limites.md): Controle o volume de chamadas à API.
+- [Antes de ir pra produção](https://docs.onlyascent.pro/guias/producao.md): Confira a integração antes de aceitar pagamentos reais.
+
+## Cobranças (API)
+
+- [Criar cobrança](https://docs.onlyascent.pro/api/criar-cobranca.md): Criar cobrança
+- [Consultar cobrança](https://docs.onlyascent.pro/api/consultar-cobranca.md): Consultar cobrança
+- [Listar cobranças](https://docs.onlyascent.pro/api/listar-cobrancas.md): Listar cobranças
+
+## Carteira (API)
+
+- [Consultar saldo](https://docs.onlyascent.pro/api/saldo.md): Consultar saldo
+- [Criar saque](https://docs.onlyascent.pro/api/criar-saque.md): Criar saque
+- [Consultar saque](https://docs.onlyascent.pro/api/consultar-saque.md): Consultar saque
+- [Listar saques](https://docs.onlyascent.pro/api/listar-saques.md): Listar saques

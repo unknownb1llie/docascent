@@ -1,4 +1,5 @@
 ---
+icon: "key"
 title: "Autenticação e tentativas"
 description: "Configure a chave de acesso e repita requisições com segurança."
 ---
@@ -13,14 +14,4 @@ Antes de criar uma cobrança ou um saque, grave uma `Idempotency-Key` junto ao p
 
 ## Interpretar erros
 
-Use `error.code` na lógica da integração. O texto em `error.message` explica a ocorrência para quem opera a loja.
-
-| HTTP | Código | O que fazer |
-| --- | --- | --- |
-| 400 | `invalid_request` | Confira o valor em centavos, os campos e a tarifa aplicável. |
-| 401 | `unauthorized` | Confira o Bearer e se a chave continua ativa. |
-| 403 | `forbidden` | Verifique a permissão da chave e a situação da conta. |
-| 404 | `not_found` | Confira o ID e a conta usada na consulta. |
-| 409 | `idempotency_conflict` | Recupere os dados da tentativa original. |
-| 409 | `insufficient_balance` | Confira se o disponível cobre o saque e a tarifa. |
-| 502 / 503 / 500 | `provider_error`, `service_unavailable`, `internal_error` | Consulte a operação se já tiver o ID. Em uma nova tentativa do mesmo pedido, preserve a chave de idempotência. |
+Consulte [Erros](/guias/erros) para interpretar o código retornado e decidir se deve corrigir a requisição ou tentar novamente.

@@ -1,0 +1,12 @@
+---
+icon: "list-check"
+title: "Antes de ir pra produção"
+description: "Confira a integração antes de aceitar pagamentos reais."
+---
+
+- Guarde a chave da API e o segredo do webhook no backend. Uma chave `asc_live_` opera na conta real.
+- Confira a autenticação com [Consultar saldo](/api/saldo).
+- Use valores em centavos e guarde o ID da operação, o `external_id` e a chave de idempotência.
+- Envie um evento de teste pelo painel e confira a [assinatura do webhook](/webhooks#conferir-a-assinatura).
+- Teste o processamento repetido de um mesmo evento. Confirme o pagamento antes de liberar o pedido.
+- Revise o [tratamento de erros](/guias/erros) e registre falhas sem gravar credenciais.

@@ -1,0 +1,32 @@
+/* Keep quick links visually aligned with the page icons. */
+a.nav-anchor > div:first-child {
+  background: transparent;
+  box-shadow: none;
+  filter: none;
+  margin-right: 0.625rem;
+  padding: 0;
+}
+
+a.nav-anchor:hover > div:first-child > svg {
+  background-color: currentColor;
+}
+
+#navigation-items li[data-title] > a {
+  background-color: transparent;
+}
+
+/* A continuous guide connects the pages in each sidebar section. */
+.sidebar-group {
+  margin-inline-start: 1rem;
+  border-inline-start: 1px solid rgba(124, 128, 145, 0.28);
+}
+
+.sidebar-group > li > a[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -1px;
+  width: 1px;
+  background: currentColor;
+  pointer-events: none;
+}
