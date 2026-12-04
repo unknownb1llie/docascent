@@ -3,19 +3,30 @@ icon: "hand-wave"
 "og:image": "https://docs.onlyascent.pro/images/ascent-docs-social.png"
 "twitter:image": "https://docs.onlyascent.pro/images/ascent-docs-social.png"
 title: "Documentação ASCENT"
-description: "Integre cobranças Pix, consulte sua carteira e acompanhe cada pagamento até a confirmação."
+description: "Receba por Pix e cartão, faça reembolsos e acompanhe cada pagamento até a confirmação."
 ---
 
 <CardGroup cols={2}>
   <Card title="Sua primeira cobrança" icon="qrcode" href="/quickstart">Gere um Pix de R$ 29,90 e mostre o QR Code no seu checkout.</Card>
-  <Card title="Referência da API" icon="code" href="/api/saldo">Consulte parâmetros, respostas e exemplos das sete operações da v1.</Card>
+  <Card title="Testar sem dinheiro" icon="flask" href="/testes">Simule pagamentos e webhooks com uma chave de teste.</Card>
   <Card title="Receber confirmações" icon="bell" href="/webhooks">Atualize seu pedido quando a ASCENT confirmar o pagamento.</Card>
   <Card title="Sacar via Pix" icon="arrow-up-right-from-square" href="/carteira">Confira o disponível, solicite o saque e acompanhe a liquidação.</Card>
+  <Card title="Assinaturas" icon="repeat" href="/guias/assinaturas">Gere a cobrança do mês e receba o link para enviar ao cliente.</Card>
+  <Card title="Pacote JavaScript" icon="js" href="/javascript">Instale no Node.js e crie uma cobrança em poucas linhas.</Card>
 </CardGroup>
 
 ## Do pedido ao saldo
 
 Seu sistema cria a cobrança e guarda o `id` retornado. O comprador paga pelo QR Code ou pelo copia e cola. Quando chegar o evento `charge.paid`, localize o pedido, confira o valor e libere a entrega. A resposta da cobrança separa valor bruto, tarifa e líquido em centavos.
+
+## Escolha como receber
+
+| Você quer | Comece por |
+| --- | --- |
+| Mostrar um QR Code no seu site | [Sua primeira cobrança](/quickstart) |
+| Aceitar cartão sem tocar nos dados dele | [Cartão](/guias/cartao) |
+| Repassar parte da venda a um parceiro | [Divisão de pagamento](/guias/divisao) |
+| Devolver uma venda | [Reembolsos](/guias/reembolsos) |
 
 ## Endereço da API
 
@@ -23,4 +34,4 @@ Seu sistema cria a cobrança e guarda o `id` retornado. O comprador paga pelo QR
 https://onlyascent.pro/api/v1
 ```
 
-Envie JSON por HTTPS. Para conferir sua chave antes da primeira venda, faça uma [consulta de saldo](/api/saldo).
+Envie JSON por HTTPS. Para conferir sua chave antes da primeira venda, faça uma [consulta de saldo](/api/saldo). A **Referência da API** lista os parâmetros e as respostas de cada operação.

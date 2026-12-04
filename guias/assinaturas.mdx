@@ -1,0 +1,31 @@
+---
+icon: "repeat"
+title: "Assinaturas"
+description: "Gere uma cobrança nova por semana, mês ou ano."
+---
+
+A ASCENT cria uma cobrança a cada período e avisa o seu sistema. Você envia o link e o cliente paga.
+
+<Warning>O cliente precisa pagar cada cobrança. A ASCENT não debita o cartão nem a conta dele automaticamente.</Warning>
+
+```bash
+curl -sS https://onlyascent.pro/api/v1/subscriptions \
+  -H "Authorization: Bearer $ASCENT_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: assinatura-cliente-77" \
+  -d '{"amount_cents":4990,"description":"Plano mensal","period":"month","external_id":"cliente-77"}'
+```
+
+A primeira cobrança sai na hora. Para começar depois, envie `start_at`. Para encerrar após um número de cobranças, envie `max_cycles`.
+
+## Enviar a cobrança ao cliente
+
+Assine o evento `subscription.charge_created`. Ele traz `checkout_url`, `pix_copy_paste`, `subscription_id` e o seu `external_id`. Mande o link por e-mail ou WhatsApp.
+
+Quando o cliente pagar, chega `charge.paid` com o mesmo `subscription_id`. Se o Pix vencer sem pagamento, chega `charge.expired` e você decide se suspende o acesso. No Pix, o cliente costuma ter sete dias para pagar.
+
+## Pausar, retomar e cancelar
+
+[Altere a assinatura](/api/alterar-assinatura) com `paused`, `active` ou `canceled`. O cancelamento é definitivo e não encerra uma cobrança já enviada. Ao retomar depois da data prevista, a próxima cobrança sai na hora.
+
+Se a ASCENT não conseguir criar a cobrança por três dias, a assinatura é pausada e você recebe `subscription.paused`. Um bloqueio de recebimento na conta pausa na primeira tentativa.

@@ -1,0 +1,23 @@
+---
+icon: "qrcode"
+title: "Pix"
+description: "Escolha a validade do QR Code e cancele cobranças em aberto."
+---
+
+## Escolher a validade
+
+Envie `expires_in` em segundos, de 900 (15 minutos) a 2.592.000 (30 dias). A resposta informa o fim da validade em `expires_at`.
+
+```bash
+curl -sS https://onlyascent.pro/api/v1/charges \
+  -H "Authorization: Bearer $ASCENT_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: pix-pedido-1043" \
+  -d '{"amount_cents":2990,"description":"Pedido 1043","expires_in":3600}'
+```
+
+## Cancelar antes do pagamento
+
+Use [cancelar cobrança](/api/cancelar-cobranca) quando o cliente desistir ou o estoque acabar. O QR Code deixa de aceitar pagamento, o status muda para `canceled` e você recebe `charge.canceled`. Se o pagamento entrar primeiro, a API retorna `invalid_state`. Nesse caso, faça um [reembolso](/guias/reembolsos).
+
+<Note>Contas que recebem por um provedor sem esses recursos recebem `not_supported`. A cobrança continua válida e expira sozinha.</Note>

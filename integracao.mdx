@@ -6,11 +6,20 @@ description: "Configure a chave de acesso e repita requisições com segurança.
 
 ## Autenticar o servidor
 
-Cada chave pertence a uma conta. Guarde o valor completo ao criá-la em **Perfil → Integrações** e envie o cabeçalho `Authorization: Bearer <chave>` em todas as operações. Mantenha a credencial no backend. Para substituir uma chave, configure a nova no servidor, confira o acesso com `GET /balance` e revogue a anterior.
+Cada chave pertence a uma conta. Guarde o valor completo ao criá-la em **Integrações** e envie o cabeçalho `Authorization: Bearer <chave>` em todas as operações. Mantenha a credencial no backend. Para substituir uma chave, configure a nova no servidor, confira o acesso com `GET /balance` e revogue a anterior.
+
+## Escolher a permissão
+
+| Chave | O que ela faz |
+| --- | --- |
+| **Só cobra** | Cria, consulta e cancela cobranças e assinaturas. Também consulta o saldo. |
+| **Cobra e movimenta** | Também faz saques, reembolsos e divisão de pagamento. |
+
+Use a primeira no site da loja. Guarde a segunda no sistema que cuida do dinheiro. Uma [chave de teste](/testes) começa com `asc_test_`.
 
 ## Quando a resposta se perde
 
-Antes de criar uma cobrança ou um saque, grave uma `Idempotency-Key` junto ao pedido. O cabeçalho aceita de 1 a 100 caracteres ASCII visíveis, sem espaços. Ao repetir a operação, envie o mesmo corpo e a mesma chave. Uma repetição reconhecida retorna HTTP 200 e `Idempotent-Replayed: true`. O campo `external_id` serve para conciliação.
+Antes de criar uma cobrança, um reembolso, uma assinatura ou um saque, grave uma `Idempotency-Key` junto ao pedido. O cabeçalho aceita de 1 a 100 caracteres ASCII visíveis, sem espaços. Ao repetir a operação, envie o mesmo corpo e a mesma chave. Uma repetição reconhecida retorna HTTP 200 e `Idempotent-Replayed: true`. O campo `external_id` serve para conciliação.
 
 ## Interpretar erros
 

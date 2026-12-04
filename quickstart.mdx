@@ -6,7 +6,7 @@ description: "Crie um Pix no servidor da sua loja e acompanhe o pagamento pelo I
 
 <Steps>
 <Step title="Prepare a chave">
-Em **Perfil → Integrações → Chaves de API**, crie uma chave e guarde-a na variável de ambiente `ASCENT_API_KEY` do servidor. A chave `asc_live_` opera na conta real.
+Em **Integrações**, crie uma chave e guarde-a na variável de ambiente `ASCENT_API_KEY` do servidor. Para treinar sem dinheiro, crie uma [chave de teste](/testes). A chave `asc_live_` opera na conta real.
 </Step>
 <Step title="Crie a cobrança">
 Neste exemplo, `2990` representa R$ 29,90. Use o identificador do pedido da sua loja em `external_id`. Guarde a mesma chave de idempotência para todas as tentativas desse pedido.

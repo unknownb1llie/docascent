@@ -2,8 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "ASCENT Pay",
-    "version": "1.0.0",
-    "description": "API pública de cobranças Pix, saques e saldo."
+    "version": "1.1.0",
+    "description": "API pública de cobranças Pix e cartão, reembolsos, assinaturas, saques e saldo."
   },
   "servers": [
     {
@@ -20,7 +20,7 @@
       "post": {
         "summary": "Criar cobrança",
         "operationId": "criar-cobranca",
-        "description": "Crie um Pix com valor superior à tarifa da conta.",
+        "description": "Crie uma cobrança Pix ou de cartão com valor superior à tarifa da conta. No cartão, envie o comprador para checkout_url.",
         "parameters": [
           {
             "name": "Idempotency-Key",
@@ -106,7 +106,8 @@
               "enum": [
                 "pending",
                 "paid",
-                "expired"
+                "expired",
+                "canceled"
               ]
             }
           },
@@ -217,7 +218,7 @@
       "post": {
         "summary": "Criar saque",
         "operationId": "criar-saque",
-        "description": "Requer permissão de saque. A reserva inclui o valor enviado e a tarifa da conta.",
+        "description": "Exige uma chave que movimenta saldo. A reserva inclui o valor enviado e a tarifa da conta.",
         "parameters": [
           {
             "name": "Idempotency-Key",
@@ -352,6 +353,495 @@
           }
         }
       }
+    },
+    "/charges/{id}/cancel": {
+      "post": {
+        "summary": "Cancelar cobrança",
+        "operationId": "cancelar-cobranca",
+        "description": "Encerre uma cobrança que ainda não foi paga. Repetir o pedido devolve a mesma cobrança cancelada.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída ou repetida.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResumoCobranca"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha na requisição. Consulte error.code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/charges/{id}/refunds": {
+      "post": {
+        "summary": "Criar reembolso",
+        "operationId": "criar-reembolso",
+        "description": "Devolva um Pix recebido nos últimos 90 dias, inteiro ou em parte. Exige uma chave que movimenta saldo.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Reutilize a chave ao repetir a mesma operação.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída ou repetida.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reembolso"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Criado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reembolso"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha na requisição. Consulte error.code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarReembolso"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Listar reembolsos",
+        "operationId": "listar-reembolsos",
+        "description": "Veja os reembolsos de uma cobrança, do mais recente ao mais antigo.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída ou repetida.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListaReembolsos"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha na requisição. Consulte error.code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/refunds/{id}": {
+      "get": {
+        "summary": "Consultar reembolso",
+        "operationId": "consultar-reembolso",
+        "description": "Acompanhe um reembolso em processamento.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída ou repetida.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reembolso"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha na requisição. Consulte error.code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions": {
+      "post": {
+        "summary": "Criar assinatura",
+        "operationId": "criar-assinatura",
+        "description": "Gere uma cobrança nova a cada período. O cliente paga cada uma pelo link.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Reutilize a chave ao repetir a mesma operação.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída ou repetida.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Assinatura"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Criado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Assinatura"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha na requisição. Consulte error.code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarAssinatura"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Listar assinaturas",
+        "operationId": "listar-assinaturas",
+        "description": "Veja as assinaturas mais recentes da conta.",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída ou repetida.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListaAssinaturas"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha na requisição. Consulte error.code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{id}": {
+      "get": {
+        "summary": "Consultar assinatura",
+        "operationId": "consultar-assinatura",
+        "description": "Veja a situação e a data da próxima cobrança.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída ou repetida.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Assinatura"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha na requisição. Consulte error.code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Pausar, retomar ou cancelar",
+        "operationId": "alterar-assinatura",
+        "description": "Mude a situação da assinatura. Um cancelamento é definitivo.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída ou repetida.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Assinatura"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha na requisição. Consulte error.code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "active",
+                      "paused",
+                      "canceled"
+                    ]
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/charges/{id}/simulate": {
+      "post": {
+        "summary": "Simular pagamento",
+        "operationId": "simular-pagamento",
+        "description": "Pague ou expire uma cobrança de teste. Só aceita chaves asc_test_.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída ou repetida.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Cobranca"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha na requisição. Consulte error.code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "paid",
+                      "expired"
+                    ],
+                    "default": "paid"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{id}/simulate": {
+      "post": {
+        "summary": "Simular próximo ciclo",
+        "operationId": "simular-ciclo",
+        "description": "Gere a próxima cobrança de uma assinatura de teste sem esperar a data. Só aceita chaves asc_test_.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operação concluída ou repetida.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Assinatura"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha na requisição. Consulte error.code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -359,7 +849,7 @@
       "bearerAuth": {
         "type": "http",
         "scheme": "bearer",
-        "description": "Chave asc_live_ criada no painel ASCENT."
+        "description": "Chave asc_live_ (conta real) ou asc_test_ (simulação) criada no painel ASCENT."
       }
     },
     "schemas": {
@@ -381,6 +871,31 @@
             "type": "string",
             "maxLength": 100,
             "example": "pedido-1042"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "pix",
+              "card"
+            ],
+            "default": "pix",
+            "description": "card exige no mínimo 500 centavos."
+          },
+          "expires_in": {
+            "type": "integer",
+            "minimum": 900,
+            "maximum": 2592000,
+            "example": 3600,
+            "description": "Validade do Pix em segundos, de 15 minutos a 30 dias."
+          },
+          "splits": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10,
+            "items": {
+              "$ref": "#/components/schemas/Divisao"
+            },
+            "description": "Partes que vão para outras contas ASCENT. Só Pix. Exige chave que movimenta saldo."
           }
         },
         "required": [
@@ -454,21 +969,47 @@
             "enum": [
               "pending",
               "paid",
-              "expired"
+              "expired",
+              "canceled"
             ]
           },
           "method": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "pix",
+              "card"
+            ]
           },
           "description": {
             "type": "string"
           },
           "net_cents": {
-            "type": "integer"
+            "type": "integer",
+            "description": "Valor menos a tarifa. Não desconta reembolsos nem divisões."
           },
           "paid_at": {
             "type": "string",
             "format": "date-time",
+            "nullable": true
+          },
+          "livemode": {
+            "type": "boolean",
+            "description": "false quando o objeto veio de uma chave de teste."
+          },
+          "refunded_cents": {
+            "type": "integer",
+            "description": "Total já devolvido ao comprador."
+          },
+          "subscription_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "description": "Assinatura que gerou a cobrança."
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Fim da validade do Pix, quando informado pelo provedor.",
             "nullable": true
           }
         },
@@ -483,7 +1024,11 @@
           "method",
           "description",
           "net_cents",
-          "paid_at"
+          "paid_at",
+          "livemode",
+          "refunded_cents",
+          "subscription_id",
+          "expires_at"
         ]
       },
       "Cobranca": {
@@ -518,17 +1063,23 @@
             "enum": [
               "pending",
               "paid",
-              "expired"
+              "expired",
+              "canceled"
             ]
           },
           "method": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "pix",
+              "card"
+            ]
           },
           "description": {
             "type": "string"
           },
           "net_cents": {
-            "type": "integer"
+            "type": "integer",
+            "description": "Valor menos a tarifa. Não desconta reembolsos nem divisões."
           },
           "paid_at": {
             "type": "string",
@@ -554,7 +1105,55 @@
               "copy_paste",
               "qr_code"
             ],
+            "nullable": true,
+            "description": "null nas cobranças de cartão."
+          },
+          "livemode": {
+            "type": "boolean",
+            "description": "false quando o objeto veio de uma chave de teste."
+          },
+          "refunded_cents": {
+            "type": "integer",
+            "description": "Total já devolvido ao comprador."
+          },
+          "subscription_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "description": "Assinatura que gerou a cobrança."
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Fim da validade do Pix, quando informado pelo provedor.",
             "nullable": true
+          },
+          "splits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "account_id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "description": "ID da conta que recebe. O titular copia em Integrações → Chaves."
+                },
+                "amount_cents": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "example": 500
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "pending",
+                    "paid",
+                    "skipped"
+                  ],
+                  "description": "skipped: a conta não pôde receber e a parte ficou com você."
+                }
+              }
+            }
           }
         },
         "required": [
@@ -570,7 +1169,12 @@
           "net_cents",
           "paid_at",
           "checkout_url",
-          "pix"
+          "pix",
+          "livemode",
+          "refunded_cents",
+          "subscription_id",
+          "expires_at",
+          "splits"
         ]
       },
       "Saque": {
@@ -629,6 +1233,10 @@
           },
           "message": {
             "type": "string"
+          },
+          "livemode": {
+            "type": "boolean",
+            "description": "false quando o objeto veio de uma chave de teste."
           }
         },
         "required": [
@@ -641,7 +1249,8 @@
           "status",
           "pix_key",
           "pix_key_type",
-          "total_cents"
+          "total_cents",
+          "livemode"
         ]
       },
       "Saldo": {
@@ -664,13 +1273,24 @@
           },
           "reserved_cents": {
             "type": "integer"
+          },
+          "livemode": {
+            "type": "boolean",
+            "description": "false quando o objeto veio de uma chave de teste."
+          },
+          "account_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID da sua conta, usado para receber divisões."
           }
         },
         "required": [
           "object",
           "currency",
           "available_cents",
-          "reserved_cents"
+          "reserved_cents",
+          "livemode",
+          "account_id"
         ]
       },
       "Erro": {
@@ -745,6 +1365,295 @@
           "data",
           "has_more"
         ]
+      },
+      "Divisao": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID da conta que recebe. O titular copia em Integrações → Chaves."
+          },
+          "amount_cents": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 500
+          }
+        },
+        "required": [
+          "account_id",
+          "amount_cents"
+        ]
+      },
+      "Reembolso": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "object": {
+            "type": "string",
+            "enum": [
+              "refund"
+            ]
+          },
+          "livemode": {
+            "type": "boolean",
+            "description": "false quando o objeto veio de uma chave de teste."
+          },
+          "charge_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "processing",
+              "completed",
+              "failed"
+            ]
+          },
+          "amount_cents": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "finished_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "object",
+          "livemode",
+          "charge_id",
+          "status",
+          "amount_cents",
+          "reason",
+          "created_at",
+          "finished_at"
+        ]
+      },
+      "Assinatura": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "object": {
+            "type": "string",
+            "enum": [
+              "subscription"
+            ]
+          },
+          "livemode": {
+            "type": "boolean",
+            "description": "false quando o objeto veio de uma chave de teste."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "paused",
+              "canceled",
+              "completed"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "amount_cents": {
+            "type": "integer"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "pix",
+              "card"
+            ]
+          },
+          "period": {
+            "type": "string",
+            "enum": [
+              "week",
+              "month",
+              "year"
+            ]
+          },
+          "cycles": {
+            "type": "integer",
+            "description": "Cobranças já geradas."
+          },
+          "max_cycles": {
+            "type": "integer",
+            "nullable": true
+          },
+          "next_charge_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Próxima cobrança. null quando a assinatura não está ativa.",
+            "nullable": true
+          },
+          "external_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "canceled_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "object",
+          "livemode",
+          "status",
+          "description",
+          "amount_cents",
+          "method",
+          "period",
+          "cycles",
+          "max_cycles",
+          "next_charge_at",
+          "external_id",
+          "created_at",
+          "canceled_at"
+        ]
+      },
+      "ListaReembolsos": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "type": "string",
+            "enum": [
+              "list"
+            ]
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Reembolso"
+            }
+          },
+          "has_more": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "object",
+          "data",
+          "has_more"
+        ]
+      },
+      "ListaAssinaturas": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "type": "string",
+            "enum": [
+              "list"
+            ]
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Assinatura"
+            }
+          },
+          "has_more": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "object",
+          "data",
+          "has_more"
+        ]
+      },
+      "CriarReembolso": {
+        "type": "object",
+        "properties": {
+          "amount_cents": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 1000,
+            "description": "Sem este campo, a ASCENT devolve tudo o que resta."
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 140,
+            "example": "Produto devolvido"
+          }
+        }
+      },
+      "CriarAssinatura": {
+        "type": "object",
+        "required": [
+          "amount_cents",
+          "description"
+        ],
+        "properties": {
+          "amount_cents": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "example": 4990
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 140,
+            "example": "Plano mensal"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "pix",
+              "card"
+            ],
+            "default": "pix",
+            "description": "card exige no mínimo 500 centavos."
+          },
+          "period": {
+            "type": "string",
+            "enum": [
+              "week",
+              "month",
+              "year"
+            ],
+            "default": "month"
+          },
+          "max_cycles": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1200,
+            "description": "Encerra depois deste número de cobranças. Sem ele, continua até você cancelar."
+          },
+          "start_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Data da primeira cobrança, em até um ano. Sem ela, a primeira sai na hora."
+          },
+          "external_id": {
+            "type": "string",
+            "maxLength": 100,
+            "example": "cliente-77"
+          }
+        }
       }
     }
   }

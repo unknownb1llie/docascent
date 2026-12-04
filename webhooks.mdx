@@ -1,19 +1,50 @@
 ---
 icon: "webhook"
 title: "Webhooks"
-description: "Receba confirmações de cobranças e saques em uma URL do seu servidor."
+description: "Receba no seu servidor um aviso de cada pagamento, reembolso e saque."
 ---
 
-Em **Perfil → Integrações → Webhooks**, cadastre uma URL HTTPS pública, escolha os eventos e guarde o segredo do endpoint. Envie o teste pelo painel para conferir a chegada de um evento `ping`.
+Em **Integrações**, cadastre uma URL HTTPS pública, escolha os eventos e guarde o segredo do endpoint. Envie o teste pelo painel para conferir a chegada de um evento `ping`.
 
 | Evento | Ação esperada |
 | --- | --- |
 | `charge.paid` | Confira a cobrança e libere o pedido uma vez. |
 | `charge.expired` | Encerre a espera pelo pagamento daquela cobrança. |
+| `charge.canceled` | Encerre o pedido que você cancelou. |
+| `refund.completed` | Registre a devolução ao comprador. |
+| `refund.failed` | O valor voltou para o saldo. Confira antes de tentar de novo. |
+| `subscription.charge_created` | Envie o link da nova cobrança ao cliente. |
+| `subscription.paused` | Verifique por que a cobrança do período não foi criada. |
 | `payout.completed` | Marque a retirada como concluída. |
 | `payout.failed` | Registre a falha e consulte o saque antes de solicitar outro. |
 
+Um webhook criado antes de um evento existir não passa a recebê-lo. Crie outro endpoint e escolha os eventos novos.
+
+## Formato do evento
+
+```json
+{
+  "id": "evt_3f9a1c0b7d2e4f5a6b7c8d9e",
+  "type": "charge.paid",
+  "livemode": true,
+  "created_at": "2026-12-04T18:30:00.000Z",
+  "data": {
+    "object": {
+      "id": "5b1f2e3d-4c5a-4b6c-8d7e-9f0a1b2c3d4e",
+      "object": "charge",
+      "status": "paid",
+      "amount_cents": 2990,
+      "external_id": "1042"
+    }
+  }
+}
+```
+
+O exemplo mostra os campos principais de `data.object`. Eventos do [ambiente de testes](/testes) trazem `livemode: false` e só chegam a webhooks de teste.
+
 ## Conferir a assinatura
+
+No Node.js, o [pacote JavaScript](/javascript#conferir-um-webhook) já faz essa conferência.
 
 Leia o corpo bruto antes de interpretar o JSON. O cabeçalho `Ascent-Signature` traz o timestamp em segundos e a assinatura hexadecimal. O exemplo usa uma tolerância de cinco minutos.
 

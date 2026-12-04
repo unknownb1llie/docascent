@@ -6,7 +6,7 @@ description: "Solicite e acompanhe retiradas por Pix."
 
 ## Solicitar e acompanhar
 
-1. Habilite a permissão de saque na chave usada pelo seu servidor.
+1. Crie uma chave com **Permitir movimentar saldo** para o seu servidor.
 2. Envie o valor, o tipo e a chave Pix de destino para [criar saque](/api/criar-saque). Use uma `Idempotency-Key` própria para a retirada.
 3. Guarde o `id`. A resposta separa o valor enviado em `amount_cents`, a tarifa em `fee_cents` e o débito total em `total_cents`. A carteira precisa cobrir o total.
 4. Se receber `processing`, aguarde `payout.completed` ou `payout.failed`. Você também pode [consultar o saque](/api/consultar-saque).

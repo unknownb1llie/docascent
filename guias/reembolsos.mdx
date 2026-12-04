@@ -1,9 +1,30 @@
 ---
 icon: "rotate-left"
 title: "Reembolsos"
-description: "Separe as informações da cobrança para solicitar ajuda com uma devolução."
+description: "Devolva um Pix recebido, inteiro ou em parte."
 ---
 
-Conserve o ID da cobrança, o valor e o motivo da devolução. Consulte a [cobrança](/api/consultar-cobranca) para confirmar a operação e fale com o [suporte no Discord](https://discord.gg/EE5vy8XnS) para verificar o procedimento aplicável ao seu caso.
+Você pode devolver um Pix em até 90 dias. Use uma chave com a permissão **Permitir movimentar saldo**.
 
-A API pública v1 não lista uma operação de reembolso.
+```bash
+curl -sS "https://onlyascent.pro/api/v1/charges/$CHARGE_ID/refunds" \
+  -H "Authorization: Bearer $ASCENT_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: reembolso-pedido-1042" \
+  -d '{"amount_cents":1000,"reason":"Produto devolvido"}'
+```
+
+Sem `amount_cents`, a ASCENT devolve tudo o que resta. Você pode fazer vários reembolsos parciais até o valor da cobrança.
+
+## Acompanhar
+
+O valor sai do disponível e fica reservado enquanto o status for `processing`. Aguarde `refund.completed` ou `refund.failed`. Se falhar, o valor volta para o seu saldo.
+
+<Warning>Um reembolso `processing` pode ter sido enviado. Consulte-o antes de criar outro.</Warning>
+
+## O que considerar
+
+- O comprador recebe o valor do reembolso. A tarifa da cobrança não volta para você.
+- O saldo disponível precisa cobrir o reembolso.
+- Uma cobrança em [disputa](/guias/disputas) não aceita reembolso. A devolução segue pela disputa.
+- Cobranças de cartão e de alguns provedores Pix retornam `not_supported`. Fale com o [suporte](https://discord.gg/EE5vy8XnS).

@@ -41,7 +41,18 @@
             "group": "Comece por aqui",
             "pages": [
               "index",
-              "quickstart"
+              "quickstart",
+              "testes",
+              "javascript"
+            ]
+          },
+          {
+            "group": "Receber",
+            "pages": [
+              "guias/pix",
+              "guias/cartao",
+              "guias/assinaturas",
+              "guias/divisao"
             ]
           },
           {
@@ -55,10 +66,10 @@
             "group": "Dinheiro na conta",
             "pages": [
               "carteira",
-              "guias/subcontas",
               "guias/saques",
               "guias/reembolsos",
-              "guias/disputas"
+              "guias/disputas",
+              "guias/subcontas"
             ]
           },
           {
@@ -79,7 +90,25 @@
             "pages": [
               "api/criar-cobranca",
               "api/consultar-cobranca",
-              "api/listar-cobrancas"
+              "api/listar-cobrancas",
+              "api/cancelar-cobranca"
+            ]
+          },
+          {
+            "group": "Reembolsos",
+            "pages": [
+              "api/criar-reembolso",
+              "api/consultar-reembolso",
+              "api/listar-reembolsos"
+            ]
+          },
+          {
+            "group": "Assinaturas",
+            "pages": [
+              "api/criar-assinatura",
+              "api/consultar-assinatura",
+              "api/listar-assinaturas",
+              "api/alterar-assinatura"
             ]
           },
           {
@@ -89,6 +118,13 @@
               "api/criar-saque",
               "api/consultar-saque",
               "api/listar-saques"
+            ]
+          },
+          {
+            "group": "Ambiente de testes",
+            "pages": [
+              "api/simular-pagamento",
+              "api/simular-ciclo"
             ]
           }
         ]

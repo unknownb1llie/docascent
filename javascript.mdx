@@ -1,0 +1,82 @@
+---
+icon: "js"
+title: "Pacote JavaScript"
+description: "Use a API no Node.js com tipos, novas tentativas e conferência de webhook."
+---
+
+O pacote não tem dependências e funciona no Node.js 18 ou superior. Use somente no servidor, porque a chave dá acesso à sua conta.
+
+```bash
+npm install https://onlyascent.pro/sdk/ascent-gateway-1.0.0.tgz
+```
+
+<Warning>Instale sempre por esse endereço. O pacote não está publicado no registro do npm.</Warning>
+
+## Criar uma cobrança
+
+```javascript
+import { Ascent } from "ascent-gateway";
+
+const ascent = new Ascent(process.env.ASCENT_API_KEY);
+
+const cobranca = await ascent.charges.create(
+  { amount_cents: 2990, description: "Pedido 1042", external_id: "1042" },
+  { idempotencyKey: "pix-pedido-1042" },
+);
+
+console.log(cobranca.pix.copy_paste, cobranca.checkout_url);
+```
+
+Se a conexão falhar, o pacote repete a criação com a mesma chave de idempotência. Informe a sua para que um reinício do servidor também não duplique o pedido.
+
+## Conferir um webhook
+
+Passe o corpo bruto. Em Next.js, a rota fica assim:
+
+```javascript
+import { verifyWebhook } from "ascent-gateway";
+
+export async function POST(request) {
+  let evento;
+  try {
+    evento = verifyWebhook(
+      await request.text(),
+      request.headers.get("ascent-signature"),
+      process.env.ASCENT_WEBHOOK_SECRET,
+    );
+  } catch {
+    return new Response(null, { status: 400 });
+  }
+
+  if (evento.type === "charge.paid") {
+    await liberarPedido(evento.data.object.external_id);
+  }
+  return new Response(null, { status: 204 });
+}
+```
+
+## Tratar erros
+
+Toda recusa da API vira um `AscentError`, com `status`, `code` e `message`.
+
+```javascript
+import { AscentError } from "ascent-gateway";
+
+try {
+  await ascent.refunds.create(cobranca.id, { amount_cents: 1000 });
+} catch (erro) {
+  if (erro instanceof AscentError && erro.code === "insufficient_balance") {
+    // avise quem opera a loja
+  }
+}
+```
+
+## Operações
+
+| Grupo | Métodos |
+| --- | --- |
+| `charges` | `create`, `get`, `list`, `cancel`, `simulate` |
+| `refunds` | `create`, `get`, `list` |
+| `subscriptions` | `create`, `get`, `list`, `update`, `simulate` |
+| `payouts` | `create`, `get`, `list` |
+| `balance()` | Consulta o saldo |

@@ -1,0 +1,37 @@
+---
+icon: "flask"
+title: "Ambiente de testes"
+description: "Simule pagamentos, reembolsos e saques sem movimentar dinheiro."
+---
+
+Uma chave `asc_test_` usa os mesmos endereços e devolve as mesmas respostas da chave real. Nada do que ela cria aparece no seu saldo ou extrato. Todo objeto de teste traz `livemode: false`.
+
+<Steps>
+<Step title="Crie a chave de teste">
+Em **Integrações**, clique em **Criar chave** e marque **Chave de teste**. Marque também **Permitir movimentar saldo** se for testar saques, reembolsos ou divisão.
+</Step>
+<Step title="Cadastre um webhook de teste">
+Clique em **Novo webhook** e marque **Só eventos de teste**. Esse endereço nunca recebe pagamentos reais. Os seus outros webhooks nunca recebem os simulados.
+</Step>
+<Step title="Crie e pague uma cobrança">
+Crie a cobrança com a chave de teste. Depois simule o pagamento pela API ou abra `checkout_url` e clique em **Simular pagamento**.
+
+```bash
+curl -sS -X POST "https://onlyascent.pro/api/v1/charges/$CHARGE_ID/simulate" \
+  -H "Authorization: Bearer $ASCENT_TEST_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"status":"paid"}'
+```
+</Step>
+</Steps>
+
+## O que cada operação faz no teste
+
+| Operação | Resultado |
+| --- | --- |
+| Cobrança | Fica `pending` até você simular `paid` ou `expired`. Ela não expira sozinha. |
+| Reembolso | Conclui na hora e envia `refund.completed`. |
+| Saque | Conclui na hora. Acima do saldo de teste de R$ 1.000,00, retorna `insufficient_balance`. |
+| Assinatura | Gera a primeira cobrança. Use [simular próximo ciclo](/api/simular-ciclo) para as seguintes. |
+
+<Note>O código Pix de teste não é pagável em nenhum banco. A ASCENT apaga os dados de teste depois de 90 dias.</Note>

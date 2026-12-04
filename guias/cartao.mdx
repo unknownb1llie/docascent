@@ -1,0 +1,28 @@
+---
+icon: "credit-card"
+title: "Cartão"
+description: "Crie a cobrança pela API e receba no checkout da ASCENT."
+---
+
+Envie `method: "card"` ao criar a cobrança. O valor mínimo é R$ 5,00 e o máximo é R$ 1.000,00.
+
+```bash
+curl -sS https://onlyascent.pro/api/v1/charges \
+  -H "Authorization: Bearer $ASCENT_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: cartao-pedido-1042" \
+  -d '{"amount_cents":4990,"method":"card","description":"Pedido 1042"}'
+```
+
+Direcione o comprador para `checkout_url`. Ele digita o cartão nessa página, então os dados nunca passam pelo seu servidor. O campo `pix` vem `null`.
+
+Libere o pedido quando receber `charge.paid`, como no Pix. O dinheiro entra primeiro como valor a liberar e depois vai para o saldo disponível. Consulte as datas no painel.
+
+## O que muda em relação ao Pix
+
+| Recurso | Pix | Cartão |
+| --- | --- | --- |
+| Validade com `expires_in` | Sim | Não |
+| Divisão com `splits` | Sim | Não |
+| Reembolso pela API | Sim | Não. Fale com o [suporte](https://discord.gg/EE5vy8XnS). |
+| Cancelar antes do pagamento | Sim | Sim, se nenhum pagamento estiver em andamento |

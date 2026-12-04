@@ -1,0 +1,25 @@
+---
+icon: "share-nodes"
+title: "Divisão de pagamento"
+description: "Envie parte de um Pix para outras contas ASCENT na hora do pagamento."
+---
+
+Informe em `splits` quanto vai para cada conta. Você pode dividir com até dez contas. O que sobra fica com você.
+
+```bash
+curl -sS https://onlyascent.pro/api/v1/charges \
+  -H "Authorization: Bearer $ASCENT_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: pix-pedido-1044" \
+  -d '{"amount_cents":10000,"splits":[{"account_id":"ID_DA_CONTA","amount_cents":2000}]}'
+```
+
+Quem vai receber copia o ID em **Integrações → Chaves** ou lê `account_id` em [consultar saldo](/api/saldo).
+
+## Regras
+
+- A soma das partes não pode passar do valor líquido, que é o total menos a tarifa.
+- Você paga a tarifa da cobrança. Quem recebe a parte não paga tarifa.
+- A chave precisa da permissão **Permitir movimentar saldo** e a sua identidade precisa estar verificada.
+- Se uma conta estiver bloqueada no momento do pagamento, a parte fica com você e aparece como `skipped`.
+- Em um [reembolso](/guias/reembolsos), o valor inteiro sai do seu saldo. A ASCENT não cobra a parte de volta.
