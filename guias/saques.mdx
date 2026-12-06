@@ -4,6 +4,16 @@ title: "Saques"
 description: "Solicite e acompanhe retiradas por Pix."
 ---
 
+## Antes do primeiro saque
+
+A conta precisa estar verificada. A verificação é feita uma vez, no painel:
+
+1. Em **Sacar**, informe nome completo, CPF ou CNPJ e data de nascimento.
+2. Escaneie o QR Code com o celular. Fotografe o RG, a CIN ou o passaporte (frente e verso) e faça a prova de vida: olhe para a câmera, pisque e vire o rosto.
+3. A equipe da ASCENT confere o documento e a selfie. Você recebe um e-mail com a decisão.
+
+Enquanto a conta não estiver verificada, [criar saque](/api/criar-saque) e a [divisão de pagamentos](/guias/divisao) respondem `403` com `forbidden`. A verificação não tem API: ela precisa ser feita pelo titular, no celular.
+
 ## Solicitar e acompanhar
 
 1. Crie uma chave com **Permitir movimentar saldo** para o seu servidor.
