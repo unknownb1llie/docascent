@@ -842,6 +842,199 @@
           }
         }
       }
+    },
+    "/checkouts": {
+      "post": {
+        "summary": "Criar checkout",
+        "operationId": "criar-checkout",
+        "description": "Crie uma página de pagamento hospedada para um pedido. Envie o comprador para url. Ele preenche os campos configurados no painel, paga com Pix ou cartão e volta para success_url.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "description": "Repetir a chamada com a mesma chave devolve o mesmo checkout."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarCheckout"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Repetição com a mesma Idempotency-Key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Checkout"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Checkout criado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Checkout"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha na requisição. Consulte error.code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Listar checkouts",
+        "operationId": "listar-checkouts",
+        "description": "Os checkouts mais recentes do ambiente da chave.",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "open",
+                "paid",
+                "expired",
+                "canceled"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de checkouts.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListaCheckouts"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha na requisição. Consulte error.code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/checkouts/{id}": {
+      "get": {
+        "summary": "Consultar checkout",
+        "operationId": "consultar-checkout",
+        "description": "Consulte um checkout, com os dados que o comprador preencheu.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "O checkout.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Checkout"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha na requisição. Consulte error.code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/checkouts/{id}/cancel": {
+      "post": {
+        "summary": "Cancelar checkout",
+        "operationId": "cancelar-checkout",
+        "description": "Encerre um checkout ainda aberto. A página para de aceitar pagamento.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Checkout cancelado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Checkout"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha na requisição. Consulte error.code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1652,6 +1845,277 @@
             "type": "string",
             "maxLength": 100,
             "example": "cliente-77"
+          }
+        }
+      },
+      "CriarCheckout": {
+        "type": "object",
+        "required": [
+          "title",
+          "amount_cents"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Nome do produto ou pedido, mostrado no checkout.",
+            "example": "VIP mensal"
+          },
+          "amount_cents": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 100000,
+            "description": "Valor em centavos.",
+            "example": 2990
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Texto abaixo do título."
+          },
+          "image_url": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 500,
+            "description": "Imagem do produto (https)."
+          },
+          "success_url": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 500,
+            "description": "Para onde o comprador volta depois de pagar (https). A ASCENT acrescenta ?checkout_id=.",
+            "example": "https://sualoja.com/obrigado"
+          },
+          "cancel_url": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 500,
+            "description": "Link de volta se o checkout expirar ou for cancelado (https)."
+          },
+          "external_id": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Identificador do pedido no seu sistema.",
+            "example": "pedido-1042"
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "maxProperties": 20,
+            "description": "Até 20 pares de texto, devolvidos no webhook."
+          },
+          "expires_in": {
+            "type": "integer",
+            "minimum": 900,
+            "maximum": 604800,
+            "default": 86400,
+            "description": "Validade em segundos (15 min a 7 dias)."
+          }
+        }
+      },
+      "Checkout": {
+        "type": "object",
+        "required": [
+          "id",
+          "object",
+          "url",
+          "status",
+          "amount_cents",
+          "total_cents"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "object": {
+            "type": "string",
+            "enum": [
+              "checkout"
+            ]
+          },
+          "livemode": {
+            "type": "boolean",
+            "description": "false quando criado com chave asc_test_."
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Página de pagamento. Envie o comprador para cá.",
+            "example": "https://onlyascent.pro/checkout/6f1d0c2e-8a4b-4c1e-9f3a-2b7d5e8c1a90"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "paid",
+              "expired",
+              "canceled"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "image_url": {
+            "type": "string",
+            "nullable": true
+          },
+          "amount_cents": {
+            "type": "integer"
+          },
+          "discount_cents": {
+            "type": "integer",
+            "description": "Desconto do cupom usado pelo comprador."
+          },
+          "total_cents": {
+            "type": "integer",
+            "description": "Valor cobrado."
+          },
+          "coupon": {
+            "type": "string",
+            "nullable": true
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "pix",
+              "card"
+            ],
+            "nullable": true
+          },
+          "charge_id": {
+            "type": "string",
+            "nullable": true,
+            "description": "Cobrança gerada no pagamento."
+          },
+          "customer": {
+            "type": "object",
+            "nullable": true,
+            "description": "O que o comprador preencheu. Só vem preenchido depois que ele gera o pagamento.",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "document": {
+                "type": "string",
+                "nullable": true,
+                "description": "CPF ou CNPJ, só números."
+              },
+              "phone": {
+                "type": "string",
+                "nullable": true
+              },
+              "address": {
+                "type": "object",
+                "properties": {
+                  "cep": {
+                    "type": "string"
+                  },
+                  "street": {
+                    "type": "string"
+                  },
+                  "number": {
+                    "type": "string"
+                  },
+                  "complement": {
+                    "type": "string"
+                  },
+                  "district": {
+                    "type": "string"
+                  },
+                  "city": {
+                    "type": "string"
+                  },
+                  "state": {
+                    "type": "string"
+                  }
+                },
+                "nullable": true
+              },
+              "discord": {
+                "type": "object",
+                "nullable": true,
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "username": {
+                    "type": "string"
+                  }
+                }
+              },
+              "custom": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Campos personalizados, pela chave configurada no painel."
+              }
+            }
+          },
+          "success_url": {
+            "type": "string",
+            "nullable": true
+          },
+          "cancel_url": {
+            "type": "string",
+            "nullable": true
+          },
+          "external_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "link_id": {
+            "type": "string",
+            "nullable": true,
+            "description": "Link do painel que originou o checkout."
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "paid_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "ListaCheckouts": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "type": "string",
+            "enum": [
+              "list"
+            ]
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Checkout"
+            }
           }
         }
       }

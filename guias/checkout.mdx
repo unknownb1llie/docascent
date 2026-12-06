@@ -1,0 +1,98 @@
+---
+icon: "cart-shopping"
+title: "Checkout"
+description: "Uma página de pagamento pronta, com a sua marca, para Pix e cartão."
+---
+
+O checkout da ASCENT é uma página hospedada. O comprador preenche os dados que você pede, paga com Pix ou cartão e volta para o seu site. Você não precisa montar formulário, QR Code nem tela de confirmação.
+
+Há duas formas de usar:
+
+| Forma | Quando usar |
+| --- | --- |
+| **Link fixo** | Vender sem programar. Crie em **Checkout → Links** e mande no Discord, na bio ou no WhatsApp. |
+| **API** | Um checkout por pedido da sua loja, com `external_id`, `metadata` e retorno para o seu site. |
+
+## Criar pela API
+
+```bash
+curl -sS https://onlyascent.pro/api/v1/checkouts \
+  -H "Authorization: Bearer $ASCENT_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: pedido-1042" \
+  -d '{
+    "title": "VIP mensal",
+    "amount_cents": 2990,
+    "success_url": "https://sualoja.com/obrigado",
+    "external_id": "pedido-1042",
+    "metadata": { "plano": "vip" }
+  }'
+```
+
+A resposta traz `url`. Redirecione o comprador para ela.
+
+```json
+{
+  "id": "6f1d0c2e-8a4b-4c1e-9f3a-2b7d5e8c1a90",
+  "object": "checkout",
+  "livemode": true,
+  "url": "https://onlyascent.pro/checkout/6f1d0c2e-8a4b-4c1e-9f3a-2b7d5e8c1a90",
+  "status": "open",
+  "amount_cents": 2990,
+  "discount_cents": 0,
+  "total_cents": 2990,
+  "external_id": "pedido-1042",
+  "expires_at": "2026-12-07T18:30:00.000Z"
+}
+```
+
+O checkout vale 24 horas. Para mudar, envie `expires_in` em segundos, de 900 (15 minutos) a 604800 (7 dias).
+
+## Confirmar o pagamento
+
+Assine o evento `checkout.completed` em **Integrações → Webhooks**. Ele traz o checkout inteiro, com `customer`, `external_id`, `metadata`, `charge_id` e `total_cents`. Libere o pedido uma única vez por `id`.
+
+<Warning>Não libere o pedido só porque o comprador chegou na `success_url`. Qualquer pessoa pode abrir esse endereço. Confie no webhook ou [consulte o checkout](/api/consultar-checkout).</Warning>
+
+Depois de pagar, o comprador volta para a `success_url` com `?checkout_id=` no final. Use o id para mostrar o pedido certo.
+
+## Escolher o que o comprador preenche
+
+Nome e e-mail são sempre pedidos. Em **Checkout → Campos**, deixe cada item desativado, opcional ou obrigatório:
+
+| Campo | O que o comprador vê |
+| --- | --- |
+| CPF / documento | CPF ou CNPJ, com validação dos dígitos. |
+| Endereço | O CEP preenche rua, bairro, cidade e UF. |
+| Telefone | Celular com DDD. |
+| Conta do Discord | Botão **Entrar com Discord**. Exige a verificação do Discord configurada no seu bot. |
+
+Também dá para criar até 10 **campos personalizados**: texto, número, e-mail ou seleção. Cada um tem uma chave, como `nick_no_jogo`, e pode aparecer em todos os checkouts ou só em alguns links. As respostas chegam em `customer.custom`.
+
+```json
+"customer": {
+  "name": "Ana Souza",
+  "email": "ana@example.com",
+  "document": "52998224725",
+  "phone": "11912345678",
+  "address": null,
+  "discord": { "id": "301234567890123456", "username": "ana" },
+  "custom": { "nick_no_jogo": "AnaGamer" }
+}
+```
+
+## Cupons
+
+O comprador digita o cupom no checkout. Valem os mesmos cupons da sua loja no painel. O desconto aparece em `discount_cents` e o valor pago em `total_cents`.
+
+## Visual
+
+Em **Checkout → Visual**, escolha o nome da loja, a cor principal, o logo e o banner. A prévia mostra o resultado na hora. Logo e banner precisam ser links `https`.
+
+## Testar sem cobrar
+
+Crie o checkout com uma chave `asc_test_`. A página mostra uma faixa de teste e o botão **Simular pagamento**. O webhook `checkout.completed` chega com `livemode: false`. Veja [Testes](/testes).
+
+## Encerrar um checkout
+
+[Cancele o checkout](/api/cancelar-checkout) para a página parar de aceitar pagamento. Um checkout vencido muda para `expired`. Se um Pix já gerado for pago depois do vencimento, o checkout passa para `paid` e o webhook chega normalmente.

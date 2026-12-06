@@ -50,6 +50,7 @@
             "group": "Receber",
             "pages": [
               "guias/pix",
+              "guias/checkout",
               "guias/cartao",
               "guias/assinaturas",
               "guias/divisao"
@@ -92,6 +93,15 @@
               "api/consultar-cobranca",
               "api/listar-cobrancas",
               "api/cancelar-cobranca"
+            ]
+          },
+          {
+            "group": "Checkout",
+            "pages": [
+              "api/criar-checkout",
+              "api/consultar-checkout",
+              "api/listar-checkouts",
+              "api/cancelar-checkout"
             ]
           },
           {

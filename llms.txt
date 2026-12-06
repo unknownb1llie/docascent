@@ -13,6 +13,7 @@
 
 - [Pix](https://docs.onlyascent.pro/guias/pix.md): Escolha a validade do QR Code e cancele cobranças em aberto.
 - [Cartão](https://docs.onlyascent.pro/guias/cartao.md): Crie a cobrança pela API e receba no checkout da ASCENT.
+- [Checkout](https://docs.onlyascent.pro/guias/checkout.md): Página de pagamento hospedada com a sua marca, por link fixo ou pela API, com campos do comprador, cupom e retorno ao seu site.
 - [Assinaturas](https://docs.onlyascent.pro/guias/assinaturas.md): Gere uma cobrança nova por semana, mês ou ano.
 - [Divisão de pagamento](https://docs.onlyascent.pro/guias/divisao.md): Envie parte de um Pix para outras contas ASCENT na hora do pagamento.
 
@@ -38,6 +39,10 @@
 ## Cobranças (API)
 
 - [Criar cobrança](https://docs.onlyascent.pro/api/criar-cobranca.md): Crie uma cobrança Pix ou de cartão com valor superior à tarifa da conta. No cartão, envie o comprador para checkout_url.
+- [Criar checkout](https://docs.onlyascent.pro/api/criar-checkout.md): Crie uma página de pagamento hospedada e envie o comprador para url.
+- [Consultar checkout](https://docs.onlyascent.pro/api/consultar-checkout.md): Consulte um checkout com os dados do comprador.
+- [Listar checkouts](https://docs.onlyascent.pro/api/listar-checkouts.md): Os checkouts mais recentes.
+- [Cancelar checkout](https://docs.onlyascent.pro/api/cancelar-checkout.md): Encerre um checkout ainda aberto.
 - [Consultar cobrança](https://docs.onlyascent.pro/api/consultar-cobranca.md): Recupere status, valores e dados de pagamento de uma cobrança.
 - [Listar cobranças](https://docs.onlyascent.pro/api/listar-cobrancas.md): Consulte da mais recente à mais antiga. created_before aplica um limite exclusivo à data de criação. A lista contém resumos.
 - [Cancelar cobrança](https://docs.onlyascent.pro/api/cancelar-cobranca.md): Encerre uma cobrança que ainda não foi paga. Repetir o pedido devolve a mesma cobrança cancelada.
