@@ -1,11 +1,111 @@
 ---
 icon: "sitemap"
-title: "Subcontas"
-description: "Saiba onde consultar subcontas e como funciona o acesso pela API."
+title: "Sub-contas"
+description: "Marketplace: uma conta ASCENT para cada vendedor, com a sua taxa descontada em cada venda."
 ---
 
-Consulte **Subcontas** no [Dashboard](https://onlyascent.pro/dashboard). As chaves de integração pertencem a uma conta. Use a chave da conta correta ao consultar saldo, cobranças e saques.
+Com sub-contas, a sua plataforma vende em nome de outros vendedores. Cada vendedor tem a própria conta ASCENT, com saldo, extrato, verificação de identidade e saques. Você cobra por ele pela API, e a sua taxa cai no seu saldo assim que o pagamento é confirmado.
 
-Para repassar parte de uma venda a outra conta, use a [divisão de pagamento](/guias/divisao).
+| Quem | O que faz |
+| --- | --- |
+| **Você (conta principal)** | Cria as sub-contas, define a sua taxa, cobra em nome do vendedor e recebe os webhooks das vendas. |
+| **Vendedor (sub-conta)** | Aceita o vínculo, recebe o dinheiro das vendas, verifica a identidade e saca. Pode sair quando quiser. |
 
-A [referência pública da API](/api/saldo) não lista operações de gerenciamento de subcontas.
+<Info>Para criar sub-contas, a sua conta precisa ter a [verificação de identidade](/guias/saques) aprovada. Use uma chave `asc_live_`: sub-contas são contas reais.</Info>
+
+## Criar uma sub-conta
+
+Crie pelo painel, em **Sub-contas → Nova sub-conta**, ou pela API:
+
+```bash
+curl -sS https://onlyascent.pro/api/v1/subaccounts \
+  -H "Authorization: Bearer $ASCENT_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Loja do João",
+    "email": "joao@email.com",
+    "external_id": "seller_482",
+    "platform_fee": { "percent_bps": 1000, "fixed_cents": 50 }
+  }'
+```
+
+A resposta traz o `id` da sub-conta. Guarde junto do seu `external_id`.
+
+```json
+{
+  "id": "5b0e7a3c-91d2-4c6f-8e1a-2f4b6c8d0e13",
+  "object": "subaccount",
+  "name": "Loja do João",
+  "email": "joao@email.com",
+  "external_id": "seller_482",
+  "status": "active",
+  "accepted": false,
+  "platform_fee": { "percent_bps": 1000, "fixed_cents": 50 },
+  "verification": "pending",
+  "balance": { "available_cents": 0, "reserved_cents": 0 },
+  "sales": { "paid_count": 0, "paid_cents": 0, "platform_fee_cents": 0 },
+  "created_at": "2026-12-06T18:03:44.871Z"
+}
+```
+
+O e-mail não pode ter conta ASCENT. O vendedor recebe um convite para criar a senha. Você nunca recebe o acesso da conta dele.
+
+## O vendedor aceita
+
+Depois de criar a senha, o vendedor abre **Sub-contas** no painel dele. Ele vê o nome da sua conta e a sua taxa, e escolhe **Aceitar** ou **Recusar**. Enquanto ele não aceita, `accepted` fica `false` e a sua chave não age por ele.
+
+Se o convite se perder, [reenvie](/api/reenviar-convite). O vendedor pode sair do vínculo a qualquer momento. A conta, o saldo e o histórico continuam com ele.
+
+## Cobrar pela sub-conta
+
+Envie o `id` da sub-conta no cabeçalho `Ascent-Account`. A sua chave passa a agir por ela em cobranças, checkouts, assinaturas, saldo e consultas. O dinheiro cai no saldo do vendedor.
+
+```bash
+curl -sS https://onlyascent.pro/api/v1/charges \
+  -H "Authorization: Bearer $ASCENT_API_KEY" \
+  -H "Ascent-Account: 5b0e7a3c-91d2-4c6f-8e1a-2f4b6c8d0e13" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: pedido-9921" \
+  -d '{ "amount_cents": 10000, "description": "Pedido 9921" }'
+```
+
+<Warning>Com `Ascent-Account`, a sua chave não saca, não reembolsa e não usa `splits`. O saldo é do vendedor. Cobranças de cartão também são recusadas, porque a taxa só é descontada no Pix.</Warning>
+
+## A sua taxa
+
+`platform_fee` soma um percentual (`percent_bps`, em que 1000 = 10%) e um valor fixo (`fixed_cents`). A taxa vale para toda venda Pix criada pela sua chave para a sub-conta, inclusive renovações de assinatura e checkouts.
+
+| Venda | Taxa 10% + R$ 0,50 | Vendedor recebe |
+| --- | --- | --- |
+| R$ 100,00 | R$ 10,50 | R$ 89,50, menos a tarifa ASCENT |
+| R$ 29,90 | R$ 3,49 | R$ 26,41, menos a tarifa ASCENT |
+
+A taxa vai para o seu saldo assim que o Pix é confirmado. Ela precisa caber no valor líquido da venda: se não couber, a cobrança é recusada com `invalid_request`. Vendas que o vendedor cria com a própria chave não pagam a sua taxa.
+
+Para mudar a taxa, [altere a sub-conta](/api/alterar-subconta). A nova taxa vale a partir da próxima cobrança, inclusive renovações de assinatura.
+
+## Acompanhar
+
+[Liste](/api/listar-subcontas) ou [consulte](/api/consultar-subconta) as sub-contas para ver:
+
+- `balance`: saldo disponível e reservado em saques.
+- `verification`: `approved`, `submitted`, `pending` ou `rejected`. Só com `approved` o vendedor saca.
+- `sales`: vendas pagas e quanto você já recebeu de taxa (`platform_fee_cents`).
+
+## Webhooks
+
+Os eventos de venda das sub-contas (`charge.*`, `checkout.*` e `subscription.*`) chegam aos seus endereços com o campo `account`, que traz o `id` da sub-conta. Eventos de saque e reembolso do vendedor não são repassados.
+
+```json
+{
+  "id": "evt_8c1f2a9b3d4e5f6a7b8c9d0e",
+  "type": "charge.paid",
+  "livemode": true,
+  "account": "5b0e7a3c-91d2-4c6f-8e1a-2f4b6c8d0e13",
+  "data": { "object": { "id": "…", "amount_cents": 10000 } }
+}
+```
+
+## Suspender
+
+[Altere](/api/alterar-subconta) `status` para `suspended`. A sub-conta continua do vendedor, mas a sua chave para de agir por ela e a taxa deixa de ser cobrada. Volte para `active` quando quiser.

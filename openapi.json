@@ -3,7 +3,7 @@
   "info": {
     "title": "ASCENT Pay",
     "version": "1.1.0",
-    "description": "API pública de cobranças Pix e cartão, reembolsos, assinaturas, saques e saldo."
+    "description": "API pública de cobranças Pix e cartão, reembolsos, assinaturas, saques e saldo e sub-contas."
   },
   "servers": [
     {
@@ -1019,6 +1019,242 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Checkout"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha na requisição. Consulte error.code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/subaccounts": {
+      "post": {
+        "summary": "Criar sub-conta",
+        "operationId": "criar-subconta",
+        "description": "Crie uma conta ASCENT para um vendedor. Ele recebe um convite por e-mail, cria a senha e aceita o vínculo no painel. Exige chave asc_live_ e a sua identidade verificada.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarSubconta"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Sub-conta criada e convite enviado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Subconta"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha na requisição. Consulte error.code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Listar sub-contas",
+        "operationId": "listar-subcontas",
+        "description": "As sub-contas mais recentes, com saldo, verificação e vendas.",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "external_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "created_before",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A lista.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListaSubcontas"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha na requisição. Consulte error.code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/subaccounts/{id}": {
+      "get": {
+        "summary": "Consultar sub-conta",
+        "operationId": "consultar-subconta",
+        "description": "Consulte uma sub-conta, com saldo, verificação e vendas.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A sub-conta.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Subconta"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha na requisição. Consulte error.code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Alterar sub-conta",
+        "operationId": "alterar-subconta",
+        "description": "Altere nome, external_id, a sua taxa ou suspenda a sub-conta. A nova taxa vale para as próximas cobranças.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlterarSubconta"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A sub-conta alterada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Subconta"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha na requisição. Consulte error.code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/subaccounts/{id}/invite": {
+      "post": {
+        "summary": "Reenviar convite",
+        "operationId": "reenviar-convite",
+        "description": "Reenvie o link de primeiro acesso ao e-mail do vendedor. Uma vez a cada 2 minutos por sub-conta. Depois do aceite, devolve invalid_state.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Convite enviado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "object": {
+                      "type": "string",
+                      "enum": [
+                        "invite"
+                      ]
+                    },
+                    "subaccount": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "sent_to": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             }
@@ -2116,6 +2352,232 @@
             "items": {
               "$ref": "#/components/schemas/Checkout"
             }
+          }
+        }
+      },
+      "CriarSubconta": {
+        "type": "object",
+        "required": [
+          "name",
+          "email"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80,
+            "description": "Nome do vendedor.",
+            "example": "Loja do João"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "E-mail do vendedor. Não pode ter conta ASCENT. Recebe o convite para criar a senha.",
+            "example": "joao@email.com"
+          },
+          "external_id": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "O seu identificador para o vendedor.",
+            "example": "seller_482"
+          },
+          "platform_fee": {
+            "type": "object",
+            "description": "Sua taxa em cada venda Pix criada pela sua chave para esta sub-conta.",
+            "properties": {
+              "percent_bps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5000,
+                "description": "Percentual em pontos-base: 1000 = 10%."
+              },
+              "fixed_cents": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000,
+                "description": "Valor fixo por venda, em centavos."
+              }
+            }
+          }
+        }
+      },
+      "AlterarSubconta": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "external_id": {
+            "type": "string",
+            "maxLength": 100,
+            "nullable": true
+          },
+          "platform_fee": {
+            "type": "object",
+            "description": "Sua taxa em cada venda Pix criada pela sua chave para esta sub-conta.",
+            "properties": {
+              "percent_bps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5000,
+                "description": "Percentual em pontos-base: 1000 = 10%."
+              },
+              "fixed_cents": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000,
+                "description": "Valor fixo por venda, em centavos."
+              }
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "suspended"
+            ],
+            "description": "suspended bloqueia o cabeçalho Ascent-Account para esta sub-conta."
+          }
+        }
+      },
+      "Subconta": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Envie no cabeçalho Ascent-Account para agir por esta sub-conta."
+          },
+          "object": {
+            "type": "string",
+            "enum": [
+              "subaccount"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "external_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "suspended"
+            ]
+          },
+          "accepted": {
+            "type": "boolean",
+            "description": "O vendedor aceitou o vínculo no painel. Antes disso, Ascent-Account é recusado."
+          },
+          "platform_fee": {
+            "type": "object",
+            "description": "Sua taxa em cada venda Pix criada pela sua chave para esta sub-conta.",
+            "properties": {
+              "percent_bps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5000,
+                "description": "Percentual em pontos-base: 1000 = 10%."
+              },
+              "fixed_cents": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000,
+                "description": "Valor fixo por venda, em centavos."
+              }
+            }
+          },
+          "verification": {
+            "type": "string",
+            "enum": [
+              "approved",
+              "submitted",
+              "pending",
+              "rejected"
+            ],
+            "description": "Verificação de identidade do vendedor. Só com approved ele saca."
+          },
+          "balance": {
+            "type": "object",
+            "properties": {
+              "available_cents": {
+                "type": "integer"
+              },
+              "reserved_cents": {
+                "type": "integer"
+              }
+            }
+          },
+          "sales": {
+            "type": "object",
+            "properties": {
+              "paid_count": {
+                "type": "integer"
+              },
+              "paid_cents": {
+                "type": "integer"
+              },
+              "platform_fee_cents": {
+                "type": "integer",
+                "description": "Quanto você já recebeu de taxa desta sub-conta."
+              }
+            }
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "example": {
+          "id": "5b0e7a3c-91d2-4c6f-8e1a-2f4b6c8d0e13",
+          "object": "subaccount",
+          "name": "Loja do João",
+          "email": "joao@email.com",
+          "external_id": "seller_482",
+          "status": "active",
+          "accepted": true,
+          "platform_fee": {
+            "percent_bps": 1000,
+            "fixed_cents": 50
+          },
+          "verification": "approved",
+          "balance": {
+            "available_cents": 912040,
+            "reserved_cents": 0
+          },
+          "sales": {
+            "paid_count": 132,
+            "paid_cents": 1843000,
+            "platform_fee_cents": 184300
+          },
+          "created_at": "2026-12-06T18:03:44.871Z"
+        }
+      },
+      "ListaSubcontas": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "type": "string",
+            "enum": [
+              "list"
+            ]
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Subconta"
+            }
+          },
+          "has_more": {
+            "type": "boolean"
           }
         }
       }

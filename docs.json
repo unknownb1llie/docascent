@@ -105,6 +105,16 @@
             ]
           },
           {
+            "group": "Sub-contas",
+            "pages": [
+              "api/criar-subconta",
+              "api/consultar-subconta",
+              "api/listar-subcontas",
+              "api/alterar-subconta",
+              "api/reenviar-convite"
+            ]
+          },
+          {
             "group": "Reembolsos",
             "pages": [
               "api/criar-reembolso",

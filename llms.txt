@@ -28,7 +28,7 @@
 - [Saques](https://docs.onlyascent.pro/guias/saques.md): Solicite e acompanhe retiradas por Pix.
 - [Reembolsos](https://docs.onlyascent.pro/guias/reembolsos.md): Devolva um Pix recebido, inteiro ou em parte.
 - [Disputas](https://docs.onlyascent.pro/guias/disputas.md): Acompanhe contestações e valores em disputa no painel.
-- [Subcontas](https://docs.onlyascent.pro/guias/subcontas.md): Saiba onde consultar subcontas e como funciona o acesso pela API.
+- [Sub-contas](https://docs.onlyascent.pro/guias/subcontas.md): Marketplace: crie uma conta para cada vendedor, cobre por ela com o cabeçalho Ascent-Account e receba a sua taxa em cada venda Pix.
 
 ## Referência rápida
 
@@ -43,6 +43,11 @@
 - [Consultar checkout](https://docs.onlyascent.pro/api/consultar-checkout.md): Consulte um checkout com os dados do comprador.
 - [Listar checkouts](https://docs.onlyascent.pro/api/listar-checkouts.md): Os checkouts mais recentes.
 - [Cancelar checkout](https://docs.onlyascent.pro/api/cancelar-checkout.md): Encerre um checkout ainda aberto.
+- [Criar sub-conta](https://docs.onlyascent.pro/api/criar-subconta.md): Crie uma conta para um vendedor e envie o convite por e-mail.
+- [Consultar sub-conta](https://docs.onlyascent.pro/api/consultar-subconta.md): Saldo, verificação e vendas de uma sub-conta.
+- [Listar sub-contas](https://docs.onlyascent.pro/api/listar-subcontas.md): As sub-contas mais recentes.
+- [Alterar sub-conta](https://docs.onlyascent.pro/api/alterar-subconta.md): Nome, taxa da plataforma ou suspensão.
+- [Reenviar convite](https://docs.onlyascent.pro/api/reenviar-convite.md): Reenvie o link de primeiro acesso ao vendedor.
 - [Consultar cobrança](https://docs.onlyascent.pro/api/consultar-cobranca.md): Recupere status, valores e dados de pagamento de uma cobrança.
 - [Listar cobranças](https://docs.onlyascent.pro/api/listar-cobrancas.md): Consulte da mais recente à mais antiga. created_before aplica um limite exclusivo à data de criação. A lista contém resumos.
 - [Cancelar cobrança](https://docs.onlyascent.pro/api/cancelar-cobranca.md): Encerre uma cobrança que ainda não foi paga. Repetir o pedido devolve a mesma cobrança cancelada.
