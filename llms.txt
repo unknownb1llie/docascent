@@ -8,7 +8,7 @@
 - [Sua primeira cobrança](https://docs.onlyascent.pro/quickstart.md): Crie um Pix no servidor da sua loja e acompanhe o pagamento pelo ID.
 - [Ambiente de testes](https://docs.onlyascent.pro/testes.md): Simule pagamentos, reembolsos e saques sem movimentar dinheiro.
 - [Pacote JavaScript](https://docs.onlyascent.pro/javascript.md): Use a API no Node.js com tipos, novas tentativas e conferência de webhook.
-- [MCP para assistentes de IA](https://docs.onlyascent.pro/mcp.md): Conecte a conta ao Claude, Cursor ou VS Code em https://onlyascent.pro/api/mcp com a chave da API. Consulta e criação de cobranças e checkouts; não faz saques nem reembolsos.
+- [MCP para assistentes de IA](https://docs.onlyascent.pro/assistentes-ia.md): Conecte a conta ao Claude, Cursor ou VS Code em https://onlyascent.pro/api/mcp com a chave da API. Consulta e criação de cobranças e checkouts; não faz saques nem reembolsos.
 
 ## Receber
 
