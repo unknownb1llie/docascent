@@ -1,0 +1,101 @@
+---
+icon: "robot"
+title: "MCP para assistentes de IA"
+description: "Conecte a sua conta ASCENT ao Claude, ao Cursor ou ao VS Code e peça cobranças, saldo e relatórios em português."
+---
+
+O servidor MCP da ASCENT deixa um assistente de IA usar a sua conta. Você pede em português, por exemplo "cria um Pix de R$ 49,90 para o pedido 1042", e o assistente chama a API com a sua chave.
+
+```text
+https://onlyascent.pro/api/mcp
+```
+
+<Note>O MCP usa a mesma chave da API e segue as mesmas regras: escopo da conta, [limite de requisições](/guias/limites) e idempotência. Com uma chave `asc_test_`, tudo acontece no [ambiente de testes](/testes).</Note>
+
+## Conectar
+
+No painel, abra **Integrações** e clique em **Criar chave**. Comece com **Chave de teste** (`asc_test_`) e troque pela chave real (`asc_live_`) quando estiver tudo certo.
+
+<Tabs>
+  <Tab title="Claude Code">
+    ```bash
+    claude mcp add --transport http ascent https://onlyascent.pro/api/mcp \
+      --header "Authorization: Bearer asc_test_SUA_CHAVE"
+    ```
+
+    Depois, rode `/mcp` no Claude Code para conferir que o servidor `ascent` está conectado.
+  </Tab>
+  <Tab title="Cursor">
+    Em `~/.cursor/mcp.json`:
+
+    ```json
+    {
+      "mcpServers": {
+        "ascent": {
+          "url": "https://onlyascent.pro/api/mcp",
+          "headers": { "Authorization": "Bearer asc_test_SUA_CHAVE" }
+        }
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="VS Code">
+    Em `.vscode/mcp.json`:
+
+    ```json
+    {
+      "servers": {
+        "ascent": {
+          "type": "http",
+          "url": "https://onlyascent.pro/api/mcp",
+          "headers": { "Authorization": "Bearer asc_test_SUA_CHAVE" }
+        }
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Outros clientes">
+    Qualquer cliente compatível com MCP por **Streamable HTTP** funciona. Informe a URL acima e envie o cabeçalho `Authorization: Bearer` com a sua chave.
+  </Tab>
+</Tabs>
+
+<Warning>A chave dá acesso à sua conta. Não coloque o arquivo de configuração com a chave em repositórios públicos. Se ela vazar, revogue no painel e gere outra.</Warning>
+
+## Ferramentas
+
+| Ferramenta | O que faz |
+| --- | --- |
+| `consultar_saldo` | Saldo disponível e reservado, em centavos. |
+| `listar_cobrancas` | Cobranças recentes, com filtro por status, `external_id` ou data. |
+| `buscar_cobranca` | Detalhe de uma cobrança. Se ainda está pendente, o status é conferido antes de responder. |
+| `criar_cobranca_pix` | Cria um Pix e devolve o copia e cola e o QR Code. |
+| `listar_checkouts` | Checkouts recentes, com filtro por status. |
+| `buscar_checkout` | Detalhe de um checkout, com os dados que o comprador preencheu. |
+| `criar_checkout` | Cria uma página de pagamento e devolve a `url` para enviar ao comprador. |
+| `listar_saques` | Saques recentes e o status de cada um. |
+| `buscar_saque` | Detalhe de um saque. |
+
+<Info>O MCP não cria saques, reembolsos nem cancelamentos. Um assistente nunca consegue tirar dinheiro da sua conta. Para essas operações, use o painel ou a [API](/api/criar-saque).</Info>
+
+## Exemplos de pedidos
+
+- "Quanto eu tenho de saldo disponível?"
+- "Cria um Pix de R$ 49,90 para o pedido 1042 e me manda o copia e cola."
+- "Lista as cobranças pagas de hoje e soma o total."
+- "Cria um link de checkout de R$ 97,00 para o curso Básico de Python."
+- "O saque que fiz ontem já caiu?"
+
+Os valores vão sempre em centavos para a API. O assistente faz a conversão: R$ 49,90 vira `4990`.
+
+## Repetir sem duplicar
+
+`criar_cobranca_pix` e `criar_checkout` aceitam `idempotency_key`. Se o assistente repetir a criação com a mesma chave, a ASCENT devolve a cobrança já criada em vez de gerar outra. Sem essa chave, cada chamada cria uma cobrança nova. Veja [Autenticação e tentativas](/integracao).
+
+## Contas de marketplace
+
+Para agir por uma [sub-conta](/guias/subcontas), envie também o cabeçalho `Ascent-Account` com o ID dela, do mesmo jeito que na API.
+
+## Limitações
+
+- Os conectores personalizados do Claude.ai no navegador ainda não são suportados, porque exigem login por OAuth. Use o Claude Code, o Cursor, o VS Code ou outro cliente que aceite cabeçalhos.
+- O servidor não envia notificações em tempo real. Para saber na hora de cada pagamento, use [webhooks](/webhooks).
