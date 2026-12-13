@@ -17,7 +17,7 @@ Clique em **Novo webhook** e marque **Só eventos de teste**. Esse endereço nun
 Crie a cobrança com a chave de teste. Depois simule o pagamento pela API ou abra `checkout_url` e clique em **Simular pagamento**.
 
 ```bash
-curl -sS -X POST "https://onlyascent.pro/api/v1/charges/$CHARGE_ID/simulate" \
+curl -sS -X POST "https://onlyascent.com/api/v1/charges/$CHARGE_ID/simulate" \
   -H "Authorization: Bearer $ASCENT_TEST_KEY" \
   -H "Content-Type: application/json" \
   -d '{"status":"paid"}'

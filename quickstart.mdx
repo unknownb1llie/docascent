@@ -12,7 +12,7 @@ Em **Integrações**, crie uma chave e guarde-a na variável de ambiente `ASCENT
 Neste exemplo, `2990` representa R$ 29,90. Use o identificador do pedido da sua loja em `external_id`. Guarde a mesma chave de idempotência para todas as tentativas desse pedido.
 
 ```bash
-curl -sS https://onlyascent.pro/api/v1/charges \
+curl -sS https://onlyascent.com/api/v1/charges \
   -H "Authorization: Bearer $ASCENT_API_KEY" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: pix-pedido-1042" \
@@ -26,7 +26,7 @@ Salve o `id` da resposta. Use `pix.qr_code` como origem da imagem e ofereça `pi
 Consulte a cobrança usando o ID retornado. Enquanto o status for `pending`, mantenha o pedido em aberto. Para automatizar a entrega, configure o [webhook de pagamento](/webhooks).
 
 ```bash
-curl -sS "https://onlyascent.pro/api/v1/charges/$CHARGE_ID" \
+curl -sS "https://onlyascent.com/api/v1/charges/$CHARGE_ID" \
   -H "Authorization: Bearer $ASCENT_API_KEY"
 ```
 </Step>

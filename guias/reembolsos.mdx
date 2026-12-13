@@ -7,7 +7,7 @@ description: "Devolva um Pix recebido, inteiro ou em parte."
 Você pode devolver um Pix em até 90 dias. Use uma chave com a permissão **Permitir movimentar saldo**.
 
 ```bash
-curl -sS "https://onlyascent.pro/api/v1/charges/$CHARGE_ID/refunds" \
+curl -sS "https://onlyascent.com/api/v1/charges/$CHARGE_ID/refunds" \
   -H "Authorization: Bearer $ASCENT_API_KEY" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: reembolso-pedido-1042" \

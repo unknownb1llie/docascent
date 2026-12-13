@@ -16,7 +16,7 @@ Há duas formas de usar:
 ## Criar pela API
 
 ```bash
-curl -sS https://onlyascent.pro/api/v1/checkouts \
+curl -sS https://onlyascent.com/api/v1/checkouts \
   -H "Authorization: Bearer $ASCENT_API_KEY" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: pedido-1042" \
@@ -36,7 +36,7 @@ A resposta traz `url`. Redirecione o comprador para ela.
   "id": "6f1d0c2e-8a4b-4c1e-9f3a-2b7d5e8c1a90",
   "object": "checkout",
   "livemode": true,
-  "url": "https://onlyascent.pro/checkout/6f1d0c2e-8a4b-4c1e-9f3a-2b7d5e8c1a90",
+  "url": "https://onlyascent.com/checkout/6f1d0c2e-8a4b-4c1e-9f3a-2b7d5e8c1a90",
   "status": "open",
   "amount_cents": 2990,
   "discount_cents": 0,

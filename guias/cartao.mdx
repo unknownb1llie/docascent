@@ -7,7 +7,7 @@ description: "Crie a cobrança pela API e receba no checkout da ASCENT."
 Envie `method: "card"` ao criar a cobrança. O valor mínimo é R$ 5,00 e o máximo é R$ 1.000,00.
 
 ```bash
-curl -sS https://onlyascent.pro/api/v1/charges \
+curl -sS https://onlyascent.com/api/v1/charges \
   -H "Authorization: Bearer $ASCENT_API_KEY" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: cartao-pedido-1042" \

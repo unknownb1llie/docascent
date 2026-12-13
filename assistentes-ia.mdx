@@ -7,7 +7,7 @@ description: "Conecte a sua conta ASCENT ao Claude, ao Cursor ou ao VS Code e pe
 O servidor MCP da ASCENT deixa um assistente de IA usar a sua conta. Você pede em português, por exemplo "cria um Pix de R$ 49,90 para o pedido 1042", e o assistente chama a API com a sua chave.
 
 ```text
-https://onlyascent.pro/api/mcp
+https://onlyascent.com/api/mcp
 ```
 
 <Note>O MCP usa a mesma chave da API e segue as mesmas regras: escopo da conta, [limite de requisições](/guias/limites) e idempotência. Com uma chave `asc_test_`, tudo acontece no [ambiente de testes](/testes).</Note>
@@ -19,7 +19,7 @@ No painel, abra **Integrações** e clique em **Criar chave**. Comece com **Chav
 <Tabs>
   <Tab title="Claude Code">
     ```bash
-    claude mcp add --transport http ascent https://onlyascent.pro/api/mcp \
+    claude mcp add --transport http ascent https://onlyascent.com/api/mcp \
       --header "Authorization: Bearer asc_test_SUA_CHAVE"
     ```
 
@@ -32,7 +32,7 @@ No painel, abra **Integrações** e clique em **Criar chave**. Comece com **Chav
     {
       "mcpServers": {
         "ascent": {
-          "url": "https://onlyascent.pro/api/mcp",
+          "url": "https://onlyascent.com/api/mcp",
           "headers": { "Authorization": "Bearer asc_test_SUA_CHAVE" }
         }
       }
@@ -47,7 +47,7 @@ No painel, abra **Integrações** e clique em **Criar chave**. Comece com **Chav
       "servers": {
         "ascent": {
           "type": "http",
-          "url": "https://onlyascent.pro/api/mcp",
+          "url": "https://onlyascent.com/api/mcp",
           "headers": { "Authorization": "Bearer asc_test_SUA_CHAVE" }
         }
       }

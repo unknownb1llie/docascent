@@ -18,7 +18,7 @@ Com sub-contas, a sua plataforma vende em nome de outros vendedores. Cada vended
 Crie pelo painel, em **Sub-contas → Nova sub-conta**, ou pela API:
 
 ```bash
-curl -sS https://onlyascent.pro/api/v1/subaccounts \
+curl -sS https://onlyascent.com/api/v1/subaccounts \
   -H "Authorization: Bearer $ASCENT_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -61,7 +61,7 @@ Se o convite se perder, [reenvie](/api/reenviar-convite). O vendedor pode sair d
 Envie o `id` da sub-conta no cabeçalho `Ascent-Account`. A sua chave passa a agir por ela em cobranças, checkouts, assinaturas, saldo e consultas. O dinheiro cai no saldo do vendedor.
 
 ```bash
-curl -sS https://onlyascent.pro/api/v1/charges \
+curl -sS https://onlyascent.com/api/v1/charges \
   -H "Authorization: Bearer $ASCENT_API_KEY" \
   -H "Ascent-Account: 5b0e7a3c-91d2-4c6f-8e1a-2f4b6c8d0e13" \
   -H "Content-Type: application/json" \

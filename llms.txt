@@ -4,76 +4,76 @@
 
 ## Comece por aqui
 
-- [Documentação ASCENT](https://docs.onlyascent.pro/index.md): Receba por Pix e cartão, faça reembolsos e acompanhe cada pagamento até a confirmação.
-- [Sua primeira cobrança](https://docs.onlyascent.pro/quickstart.md): Crie um Pix no servidor da sua loja e acompanhe o pagamento pelo ID.
-- [Ambiente de testes](https://docs.onlyascent.pro/testes.md): Simule pagamentos, reembolsos e saques sem movimentar dinheiro.
-- [Pacote JavaScript](https://docs.onlyascent.pro/javascript.md): Use a API no Node.js com tipos, novas tentativas e conferência de webhook.
-- [MCP para assistentes de IA](https://docs.onlyascent.pro/assistentes-ia.md): Conecte a conta ao Claude, Cursor ou VS Code em https://onlyascent.pro/api/mcp com a chave da API. Consulta e criação de cobranças e checkouts; não faz saques nem reembolsos.
+- [Documentação ASCENT](https://docs.onlyascent.com/index.md): Receba por Pix e cartão, faça reembolsos e acompanhe cada pagamento até a confirmação.
+- [Sua primeira cobrança](https://docs.onlyascent.com/quickstart.md): Crie um Pix no servidor da sua loja e acompanhe o pagamento pelo ID.
+- [Ambiente de testes](https://docs.onlyascent.com/testes.md): Simule pagamentos, reembolsos e saques sem movimentar dinheiro.
+- [Pacote JavaScript](https://docs.onlyascent.com/javascript.md): Use a API no Node.js com tipos, novas tentativas e conferência de webhook.
+- [MCP para assistentes de IA](https://docs.onlyascent.com/assistentes-ia.md): Conecte a conta ao Claude, Cursor ou VS Code em https://onlyascent.com/api/mcp com a chave da API. Consulta e criação de cobranças e checkouts; não faz saques nem reembolsos.
 
 ## Receber
 
-- [Pix](https://docs.onlyascent.pro/guias/pix.md): Escolha a validade do QR Code e cancele cobranças em aberto.
-- [Cartão](https://docs.onlyascent.pro/guias/cartao.md): Crie a cobrança pela API e receba no checkout da ASCENT.
-- [Checkout](https://docs.onlyascent.pro/guias/checkout.md): Página de pagamento hospedada com a sua marca, por link fixo ou pela API, com campos do comprador, cupom e retorno ao seu site.
-- [Assinaturas](https://docs.onlyascent.pro/guias/assinaturas.md): Gere uma cobrança nova por semana, mês ou ano.
-- [Divisão de pagamento](https://docs.onlyascent.pro/guias/divisao.md): Envie parte de um Pix para outras contas ASCENT na hora do pagamento.
+- [Pix](https://docs.onlyascent.com/guias/pix.md): Escolha a validade do QR Code e cancele cobranças em aberto.
+- [Cartão](https://docs.onlyascent.com/guias/cartao.md): Crie a cobrança pela API e receba no checkout da ASCENT.
+- [Checkout](https://docs.onlyascent.com/guias/checkout.md): Página de pagamento hospedada com a sua marca, por link fixo ou pela API, com campos do comprador, cupom e retorno ao seu site.
+- [Assinaturas](https://docs.onlyascent.com/guias/assinaturas.md): Gere uma cobrança nova por semana, mês ou ano.
+- [Divisão de pagamento](https://docs.onlyascent.com/guias/divisao.md): Envie parte de um Pix para outras contas ASCENT na hora do pagamento.
 
 ## Integração
 
-- [Autenticação e tentativas](https://docs.onlyascent.pro/integracao.md): Configure a chave de acesso e repita requisições com segurança.
-- [Webhooks](https://docs.onlyascent.pro/webhooks.md): Receba no seu servidor um aviso de cada pagamento, reembolso e saque.
+- [Autenticação e tentativas](https://docs.onlyascent.com/integracao.md): Configure a chave de acesso e repita requisições com segurança.
+- [Webhooks](https://docs.onlyascent.com/webhooks.md): Receba no seu servidor um aviso de cada pagamento, reembolso e saque.
 
 ## Dinheiro na conta
 
-- [Carteira](https://docs.onlyascent.pro/carteira.md): Acompanhe o valor disponível e o custo total de cada saída.
-- [Saques](https://docs.onlyascent.pro/guias/saques.md): Solicite e acompanhe retiradas por Pix.
-- [Reembolsos](https://docs.onlyascent.pro/guias/reembolsos.md): Devolva um Pix recebido, inteiro ou em parte.
-- [Disputas](https://docs.onlyascent.pro/guias/disputas.md): Acompanhe contestações e valores em disputa no painel.
-- [Sub-contas](https://docs.onlyascent.pro/guias/subcontas.md): Marketplace: crie uma conta para cada vendedor, cobre por ela com o cabeçalho Ascent-Account e receba a sua taxa em cada venda Pix.
+- [Carteira](https://docs.onlyascent.com/carteira.md): Acompanhe o valor disponível e o custo total de cada saída.
+- [Saques](https://docs.onlyascent.com/guias/saques.md): Solicite e acompanhe retiradas por Pix.
+- [Reembolsos](https://docs.onlyascent.com/guias/reembolsos.md): Devolva um Pix recebido, inteiro ou em parte.
+- [Disputas](https://docs.onlyascent.com/guias/disputas.md): Acompanhe contestações e valores em disputa no painel.
+- [Sub-contas](https://docs.onlyascent.com/guias/subcontas.md): Marketplace: crie uma conta para cada vendedor, cobre por ela com o cabeçalho Ascent-Account e receba a sua taxa em cada venda Pix.
 
 ## Referência rápida
 
-- [Erros](https://docs.onlyascent.pro/guias/erros.md): Identifique o problema pelo código retornado pela API.
-- [Limites de requisição](https://docs.onlyascent.pro/guias/limites.md): Controle o volume de chamadas à API.
-- [Antes de ir pra produção](https://docs.onlyascent.pro/guias/producao.md): Confira a integração antes de aceitar pagamentos reais.
+- [Erros](https://docs.onlyascent.com/guias/erros.md): Identifique o problema pelo código retornado pela API.
+- [Limites de requisição](https://docs.onlyascent.com/guias/limites.md): Controle o volume de chamadas à API.
+- [Antes de ir pra produção](https://docs.onlyascent.com/guias/producao.md): Confira a integração antes de aceitar pagamentos reais.
 
 ## Cobranças (API)
 
-- [Criar cobrança](https://docs.onlyascent.pro/api/criar-cobranca.md): Crie uma cobrança Pix ou de cartão com valor superior à tarifa da conta. No cartão, envie o comprador para checkout_url.
-- [Criar checkout](https://docs.onlyascent.pro/api/criar-checkout.md): Crie uma página de pagamento hospedada e envie o comprador para url.
-- [Consultar checkout](https://docs.onlyascent.pro/api/consultar-checkout.md): Consulte um checkout com os dados do comprador.
-- [Listar checkouts](https://docs.onlyascent.pro/api/listar-checkouts.md): Os checkouts mais recentes.
-- [Cancelar checkout](https://docs.onlyascent.pro/api/cancelar-checkout.md): Encerre um checkout ainda aberto.
-- [Criar sub-conta](https://docs.onlyascent.pro/api/criar-subconta.md): Crie uma conta para um vendedor e envie o convite por e-mail.
-- [Consultar sub-conta](https://docs.onlyascent.pro/api/consultar-subconta.md): Saldo, verificação e vendas de uma sub-conta.
-- [Listar sub-contas](https://docs.onlyascent.pro/api/listar-subcontas.md): As sub-contas mais recentes.
-- [Alterar sub-conta](https://docs.onlyascent.pro/api/alterar-subconta.md): Nome, taxa da plataforma ou suspensão.
-- [Reenviar convite](https://docs.onlyascent.pro/api/reenviar-convite.md): Reenvie o link de primeiro acesso ao vendedor.
-- [Consultar cobrança](https://docs.onlyascent.pro/api/consultar-cobranca.md): Recupere status, valores e dados de pagamento de uma cobrança.
-- [Listar cobranças](https://docs.onlyascent.pro/api/listar-cobrancas.md): Consulte da mais recente à mais antiga. created_before aplica um limite exclusivo à data de criação. A lista contém resumos.
-- [Cancelar cobrança](https://docs.onlyascent.pro/api/cancelar-cobranca.md): Encerre uma cobrança que ainda não foi paga. Repetir o pedido devolve a mesma cobrança cancelada.
+- [Criar cobrança](https://docs.onlyascent.com/api/criar-cobranca.md): Crie uma cobrança Pix ou de cartão com valor superior à tarifa da conta. No cartão, envie o comprador para checkout_url.
+- [Criar checkout](https://docs.onlyascent.com/api/criar-checkout.md): Crie uma página de pagamento hospedada e envie o comprador para url.
+- [Consultar checkout](https://docs.onlyascent.com/api/consultar-checkout.md): Consulte um checkout com os dados do comprador.
+- [Listar checkouts](https://docs.onlyascent.com/api/listar-checkouts.md): Os checkouts mais recentes.
+- [Cancelar checkout](https://docs.onlyascent.com/api/cancelar-checkout.md): Encerre um checkout ainda aberto.
+- [Criar sub-conta](https://docs.onlyascent.com/api/criar-subconta.md): Crie uma conta para um vendedor e envie o convite por e-mail.
+- [Consultar sub-conta](https://docs.onlyascent.com/api/consultar-subconta.md): Saldo, verificação e vendas de uma sub-conta.
+- [Listar sub-contas](https://docs.onlyascent.com/api/listar-subcontas.md): As sub-contas mais recentes.
+- [Alterar sub-conta](https://docs.onlyascent.com/api/alterar-subconta.md): Nome, taxa da plataforma ou suspensão.
+- [Reenviar convite](https://docs.onlyascent.com/api/reenviar-convite.md): Reenvie o link de primeiro acesso ao vendedor.
+- [Consultar cobrança](https://docs.onlyascent.com/api/consultar-cobranca.md): Recupere status, valores e dados de pagamento de uma cobrança.
+- [Listar cobranças](https://docs.onlyascent.com/api/listar-cobrancas.md): Consulte da mais recente à mais antiga. created_before aplica um limite exclusivo à data de criação. A lista contém resumos.
+- [Cancelar cobrança](https://docs.onlyascent.com/api/cancelar-cobranca.md): Encerre uma cobrança que ainda não foi paga. Repetir o pedido devolve a mesma cobrança cancelada.
 
 ## Reembolsos (API)
 
-- [Criar reembolso](https://docs.onlyascent.pro/api/criar-reembolso.md): Devolva um Pix recebido nos últimos 90 dias, inteiro ou em parte. Exige uma chave que movimenta saldo.
-- [Consultar reembolso](https://docs.onlyascent.pro/api/consultar-reembolso.md): Acompanhe um reembolso em processamento.
-- [Listar reembolsos](https://docs.onlyascent.pro/api/listar-reembolsos.md): Veja os reembolsos de uma cobrança, do mais recente ao mais antigo.
+- [Criar reembolso](https://docs.onlyascent.com/api/criar-reembolso.md): Devolva um Pix recebido nos últimos 90 dias, inteiro ou em parte. Exige uma chave que movimenta saldo.
+- [Consultar reembolso](https://docs.onlyascent.com/api/consultar-reembolso.md): Acompanhe um reembolso em processamento.
+- [Listar reembolsos](https://docs.onlyascent.com/api/listar-reembolsos.md): Veja os reembolsos de uma cobrança, do mais recente ao mais antigo.
 
 ## Assinaturas (API)
 
-- [Criar assinatura](https://docs.onlyascent.pro/api/criar-assinatura.md): Gere uma cobrança nova a cada período. O cliente paga cada uma pelo link.
-- [Consultar assinatura](https://docs.onlyascent.pro/api/consultar-assinatura.md): Veja a situação e a data da próxima cobrança.
-- [Listar assinaturas](https://docs.onlyascent.pro/api/listar-assinaturas.md): Veja as assinaturas mais recentes da conta.
-- [Pausar, retomar ou cancelar](https://docs.onlyascent.pro/api/alterar-assinatura.md): Mude a situação da assinatura. Um cancelamento é definitivo.
+- [Criar assinatura](https://docs.onlyascent.com/api/criar-assinatura.md): Gere uma cobrança nova a cada período. O cliente paga cada uma pelo link.
+- [Consultar assinatura](https://docs.onlyascent.com/api/consultar-assinatura.md): Veja a situação e a data da próxima cobrança.
+- [Listar assinaturas](https://docs.onlyascent.com/api/listar-assinaturas.md): Veja as assinaturas mais recentes da conta.
+- [Pausar, retomar ou cancelar](https://docs.onlyascent.com/api/alterar-assinatura.md): Mude a situação da assinatura. Um cancelamento é definitivo.
 
 ## Carteira (API)
 
-- [Consultar saldo](https://docs.onlyascent.pro/api/saldo.md): Leia os valores disponíveis e reservados da conta em centavos de real.
-- [Criar saque](https://docs.onlyascent.pro/api/criar-saque.md): Exige uma chave que movimenta saldo. A reserva inclui o valor enviado e a tarifa da conta.
-- [Consultar saque](https://docs.onlyascent.pro/api/consultar-saque.md): Acompanhe a retirada pelo identificador retornado na criação.
-- [Listar saques](https://docs.onlyascent.pro/api/listar-saques.md): Retorna os saques mais recentes da conta. O parâmetro limit controla o tamanho da lista.
+- [Consultar saldo](https://docs.onlyascent.com/api/saldo.md): Leia os valores disponíveis e reservados da conta em centavos de real.
+- [Criar saque](https://docs.onlyascent.com/api/criar-saque.md): Exige uma chave que movimenta saldo. A reserva inclui o valor enviado e a tarifa da conta.
+- [Consultar saque](https://docs.onlyascent.com/api/consultar-saque.md): Acompanhe a retirada pelo identificador retornado na criação.
+- [Listar saques](https://docs.onlyascent.com/api/listar-saques.md): Retorna os saques mais recentes da conta. O parâmetro limit controla o tamanho da lista.
 
 ## Ambiente de testes (API)
 
-- [Simular pagamento](https://docs.onlyascent.pro/api/simular-pagamento.md): Pague ou expire uma cobrança de teste. Só aceita chaves asc_test_.
-- [Simular próximo ciclo](https://docs.onlyascent.pro/api/simular-ciclo.md): Gere a próxima cobrança de uma assinatura de teste sem esperar a data. Só aceita chaves asc_test_.
+- [Simular pagamento](https://docs.onlyascent.com/api/simular-pagamento.md): Pague ou expire uma cobrança de teste. Só aceita chaves asc_test_.
+- [Simular próximo ciclo](https://docs.onlyascent.com/api/simular-ciclo.md): Gere a próxima cobrança de uma assinatura de teste sem esperar a data. Só aceita chaves asc_test_.

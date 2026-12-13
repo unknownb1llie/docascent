@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://onlyascent.pro/api/v1"
+      "url": "https://onlyascent.com/api/v1"
     }
   ],
   "security": [
@@ -2182,7 +2182,7 @@
             "type": "string",
             "format": "uri",
             "description": "Página de pagamento. Envie o comprador para cá.",
-            "example": "https://onlyascent.pro/checkout/6f1d0c2e-8a4b-4c1e-9f3a-2b7d5e8c1a90"
+            "example": "https://onlyascent.com/checkout/6f1d0c2e-8a4b-4c1e-9f3a-2b7d5e8c1a90"
           },
           "status": {
             "type": "string",

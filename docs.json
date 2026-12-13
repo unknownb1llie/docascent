@@ -11,7 +11,7 @@
   "logo": {
     "light": "/logo/light.svg",
     "dark": "/logo/dark.svg",
-    "href": "https://onlyascent.pro"
+    "href": "https://onlyascent.com"
   },
   "navigation": {
     "global": {
@@ -19,7 +19,7 @@
         {
           "anchor": "Dashboard",
           "icon": "gauge-high",
-          "href": "https://onlyascent.pro/dashboard"
+          "href": "https://onlyascent.com/dashboard"
         },
         {
           "anchor": "Suporte no Discord",
@@ -29,7 +29,7 @@
         {
           "anchor": "llms.txt",
           "icon": "robot",
-          "href": "https://docs.onlyascent.pro/llms.txt"
+          "href": "https://docs.onlyascent.com/llms.txt"
         }
       ]
     },
@@ -162,7 +162,7 @@
     "primary": {
       "type": "button",
       "label": "Abrir painel",
-      "href": "https://onlyascent.pro/dashboard"
+      "href": "https://onlyascent.com/dashboard"
     }
   },
   "api": {
@@ -180,16 +180,16 @@
   "footer": {
     "socials": {
       "discord": "https://discord.gg/EE5vy8XnS",
-      "website": "https://onlyascent.pro"
+      "website": "https://onlyascent.com"
     }
   },
   "seo": {
     "metatags": {
       "og:site_name": "ASCENT Pay",
-      "og:image": "https://docs.onlyascent.pro/images/ascent-docs-social.png",
+      "og:image": "https://docs.onlyascent.com/images/ascent-docs-social.png",
       "og:image:alt": "ASCENT Pay · Documentação da API",
       "twitter:card": "summary_large_image",
-      "twitter:image": "https://docs.onlyascent.pro/images/ascent-docs-social.png"
+      "twitter:image": "https://docs.onlyascent.com/images/ascent-docs-social.png"
     }
   }
 }

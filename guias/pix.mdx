@@ -9,7 +9,7 @@ description: "Escolha a validade do QR Code e cancele cobranças em aberto."
 Envie `expires_in` em segundos, de 900 (15 minutos) a 2.592.000 (30 dias). A resposta informa o fim da validade em `expires_at`.
 
 ```bash
-curl -sS https://onlyascent.pro/api/v1/charges \
+curl -sS https://onlyascent.com/api/v1/charges \
   -H "Authorization: Bearer $ASCENT_API_KEY" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: pix-pedido-1043" \
