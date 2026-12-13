@@ -1,0 +1,87 @@
+---
+icon: "bitcoin-sign"
+title: "Cripto"
+description: "Receba em cripto, saque USDT para carteiras salvas e converta entre Pix e USDT."
+---
+
+A carteira cripto guarda saldo em USDT, separado do saldo em reais. Tudo o que entra em cripto vira USDT, sem risco de variação da moeda que o comprador usou.
+
+<Warning>
+As rotas de cripto não aceitam chave `asc_test_`: não existe ambiente de testes. Use uma chave `asc_live_` da própria conta e comece com valores pequenos. O cabeçalho `Ascent-Account` não é aceito: cada sub-conta usa a própria chave.
+</Warning>
+
+## Cobrar em cripto
+
+Crie a cobrança em reais e envie o comprador para `payment_url`. Ele escolhe a moeda (USDT, USDC, Bitcoin, Ethereum, Solana, Litecoin, TRON, BNB ou Dogecoin) e paga pelo endereço mostrado na página.
+
+```bash
+curl -sS https://onlyascent.com/api/v1/crypto/charges \
+  -H "Authorization: Bearer $ASCENT_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: cripto-pedido-1043" \
+  -d '{"amount_cents":2990,"description":"Plano anual","external_id":"pedido-1043"}'
+```
+
+- O valor vai de R$ 10,00 a R$ 50.000,00 e a cobrança vale por 24 horas.
+- Quando o pagamento confirma na rede, a cobrança passa para `paid` e você recebe o evento `crypto.charge.paid`.
+- A resposta mostra quanto entrou (`received_usdt_cents`), a tarifa (`fee_usdt_cents`) e o que ficou na carteira (`net_usdt_cents`), todos em centavos de USDT.
+- A tarifa de recebimento é de 1,5% do que entrou, com mínimo de US$ 0,10.
+
+## Sacar USDT
+
+Pela API, o saque só vai para uma **carteira salva**. Uma chave vazada não consegue enviar cripto para um endereço novo.
+
+1. No painel, abra **Cripto → Carteiras para saque pela API** e salve o endereço. É preciso ter o aplicativo autenticador ativo e ter entrado no painel com o código. Cada carteira nova gera um aviso para você.
+2. Consulte o `id` da carteira em [listar carteiras salvas](/api/listar-carteiras-cripto).
+3. Crie o saque com uma chave que tenha a permissão de saque ligada.
+
+```bash
+curl -sS https://onlyascent.com/api/v1/crypto/payouts \
+  -H "Authorization: Bearer $ASCENT_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: saque-cripto-77" \
+  -d '{"amount_cents":1500,"wallet_id":"8b1f0c2e-4a3d-4e5f-9a1b-2c3d4e5f6a7b"}'
+```
+
+A resposta chega com `202` e status `processing` enquanto a rede confirma. O resultado vem pelos eventos `crypto.payout.completed` (com `tx_hash`) ou `crypto.payout.failed`. Quando o saque falha, o valor e a tarifa voltam para a carteira.
+
+| Rede | Tarifa por saque | Saque mínimo |
+| --- | --- | --- |
+| Tron (TRC-20) | US$ 2,00 | US$ 10,00 |
+| BNB Smart Chain (BEP-20) | US$ 1,00 | US$ 10,00 |
+| Polygon | US$ 1,00 | US$ 10,00 |
+| Solana | US$ 1,50 | US$ 10,00 |
+| TON | US$ 1,00 | US$ 10,00 |
+| Ethereum (ERC-20) | US$ 4,00 | US$ 20,00 |
+
+Cada saque vai até US$ 10.000,00, com limite de US$ 25.000,00 a cada 24 horas por conta. A tarifa é debitada junto com o valor.
+
+<Warning>
+Envio em cripto não tem volta. Confira a rede e o endereço da carteira antes de salvá-la.
+</Warning>
+
+## Converter entre Pix e USDT
+
+Peça a conversão com `direction`:
+
+- `to_crypto`: o saldo em reais vira USDT. O valor vai de R$ 20,00 a R$ 50.000,00.
+- `to_pix`: o USDT vira saldo em reais. O valor vai de US$ 5,00 a US$ 10.000,00.
+
+Antes de pedir, consulte quanto entra em [cotar conversão](/api/cotar-conversao). A cotação tem 1,5% de spread sobre o mercado.
+
+```bash
+curl -sS https://onlyascent.com/api/v1/crypto/conversions \
+  -H "Authorization: Bearer $ASCENT_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: conversao-12" \
+  -d '{"direction":"to_crypto","amount_cents":5000}'
+```
+
+A cotação fica travada e o valor sai da origem na hora. A conversão espera a aprovação da equipe ASCENT e o resultado chega pelos eventos `crypto.conversion.approved` ou `crypto.conversion.rejected`. Quando ela é recusada, o valor volta para a origem. Cada conta pode ter até 3 conversões aguardando aprovação.
+
+## Permissões e limites
+
+- Saques e conversões exigem uma chave com a permissão de saque ligada.
+- Cada chave pode pedir até 10 saques e conversões por minuto. Acima disso, a API responde `429` com `Retry-After`.
+- Saques e conversões exigem o cabeçalho `Idempotency-Key`. Repita o pedido com a mesma chave depois de uma falha de rede: o saque ou a conversão nunca acontece duas vezes.
+- O [pacote JavaScript](/javascript) expõe tudo em `ascent.crypto`.

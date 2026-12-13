@@ -69,6 +69,7 @@
             "pages": [
               "carteira",
               "guias/saques",
+              "guias/cripto",
               "guias/reembolsos",
               "guias/disputas",
               "guias/subcontas"
@@ -139,6 +140,23 @@
               "api/criar-saque",
               "api/consultar-saque",
               "api/listar-saques"
+            ]
+          },
+          {
+            "group": "Cripto",
+            "pages": [
+              "api/saldo-cripto",
+              "api/cotar-conversao",
+              "api/criar-cobranca-cripto",
+              "api/listar-cobrancas-cripto",
+              "api/consultar-cobranca-cripto",
+              "api/listar-carteiras-cripto",
+              "api/criar-saque-cripto",
+              "api/listar-saques-cripto",
+              "api/consultar-saque-cripto",
+              "api/criar-conversao",
+              "api/listar-conversoes",
+              "api/consultar-conversao"
             ]
           },
           {

@@ -18,6 +18,11 @@ Em **Integrações**, cadastre uma URL HTTPS pública, escolha os eventos e guar
 | `subscription.paused` | Verifique por que a cobrança do período não foi criada. |
 | `payout.completed` | Marque a retirada como concluída. |
 | `payout.failed` | Registre a falha e consulte o saque antes de solicitar outro. |
+| `crypto.charge.paid` | A cobrança em cripto foi paga. Libere o pedido; o valor já está na carteira em USDT. |
+| `crypto.payout.completed` | O saque em USDT confirmou na rede. Guarde o `tx_hash`. |
+| `crypto.payout.failed` | O saque em USDT não saiu e o valor voltou para a carteira cripto. |
+| `crypto.conversion.approved` | A conversão foi aprovada e o valor entrou no destino. |
+| `crypto.conversion.rejected` | A conversão foi recusada e o valor voltou para a origem. |
 
 Um webhook criado antes de um evento existir não passa a recebê-lo. Crie outro endpoint e escolha os eventos novos.
 

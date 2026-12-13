@@ -27,6 +27,7 @@
 
 - [Carteira](https://docs.onlyascent.com/carteira.md): Acompanhe o valor disponível e o custo total de cada saída.
 - [Saques](https://docs.onlyascent.com/guias/saques.md): Solicite e acompanhe retiradas por Pix.
+- [Cripto](https://docs.onlyascent.com/guias/cripto.md): Receba em cripto, saque USDT para carteiras salvas e converta entre Pix e USDT.
 - [Reembolsos](https://docs.onlyascent.com/guias/reembolsos.md): Devolva um Pix recebido, inteiro ou em parte.
 - [Disputas](https://docs.onlyascent.com/guias/disputas.md): Acompanhe contestações e valores em disputa no painel.
 - [Sub-contas](https://docs.onlyascent.com/guias/subcontas.md): Marketplace: crie uma conta para cada vendedor, cobre por ela com o cabeçalho Ascent-Account e receba a sua taxa em cada venda Pix.
@@ -72,6 +73,21 @@
 - [Criar saque](https://docs.onlyascent.com/api/criar-saque.md): Exige uma chave que movimenta saldo. A reserva inclui o valor enviado e a tarifa da conta.
 - [Consultar saque](https://docs.onlyascent.com/api/consultar-saque.md): Acompanhe a retirada pelo identificador retornado na criação.
 - [Listar saques](https://docs.onlyascent.com/api/listar-saques.md): Retorna os saques mais recentes da conta. O parâmetro limit controla o tamanho da lista.
+
+## Cripto (API)
+
+- [Saldo cripto](https://docs.onlyascent.com/api/saldo-cripto.md): Saldo da carteira cripto em centavos de USDT e a cotação de referência em reais.
+- [Cotar conversão](https://docs.onlyascent.com/api/cotar-conversao.md): Quanto entra agora em uma conversão. Só referência: o valor final é o travado ao pedir a conversão.
+- [Criar cobrança cripto](https://docs.onlyascent.com/api/criar-cobranca-cripto.md): Cobre em reais e envie o comprador para payment_url. Ele escolhe a moeda (BTC, ETH, USDT, SOL e outras) e o valor entra na carteira em USDT.
+- [Listar cobranças cripto](https://docs.onlyascent.com/api/listar-cobrancas-cripto.md): Cobranças cripto mais recentes da conta.
+- [Consultar cobrança cripto](https://docs.onlyascent.com/api/consultar-cobranca-cripto.md): Pendente: confere o pagamento na rede antes de responder.
+- [Listar carteiras salvas](https://docs.onlyascent.com/api/listar-carteiras-cripto.md): Carteiras salvas no painel. São os únicos destinos de saque cripto pela API; cadastrar exige o autenticador no painel.
+- [Criar saque cripto](https://docs.onlyascent.com/api/criar-saque-cripto.md): Envia USDT para uma carteira salva. Exige uma chave com permissão de saque. Envio em cripto não tem volta.
+- [Listar saques cripto](https://docs.onlyascent.com/api/listar-saques-cripto.md): Saques cripto mais recentes da conta.
+- [Consultar saque cripto](https://docs.onlyascent.com/api/consultar-saque-cripto.md): Em processamento: confere na rede no máximo a cada 10 segundos.
+- [Criar conversão](https://docs.onlyascent.com/api/criar-conversao.md): Converte saldo Pix em USDT ou o contrário. A cotação fica travada e o valor sai da origem na hora; o destino recebe quando a equipe aprovar.
+- [Listar conversões](https://docs.onlyascent.com/api/listar-conversoes.md): Conversões mais recentes da conta.
+- [Consultar conversão](https://docs.onlyascent.com/api/consultar-conversao.md): Situação de uma conversão.
 
 ## Ambiente de testes (API)
 
